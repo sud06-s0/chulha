@@ -1,0 +1,2177 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chulha — Café &amp; Restaurant Billing</title>
+<meta name="description" content="Offline billing, KOT and GST bills for tea stalls, cafés and small restaurants.">
+<meta name="theme-color" content="#9C3A1A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110D" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chulha">
+<link rel="preload" href="libs/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style id="page-style">@page{margin:0}</style>
+<style>
+/* ---------- Fonts (local, offline) ---------- */
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(libs/fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(libs/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Hind Siliguri";font-weight:400;font-display:swap;src:url(libs/fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:500;font-display:swap;src:url(libs/fonts/hind-siliguri-bengali-500-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:600;font-display:swap;src:url(libs/fonts/hind-siliguri-bengali-600-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+@font-face{font-family:"Hind Siliguri";font-weight:700;font-display:swap;src:url(libs/fonts/hind-siliguri-bengali-700-normal.woff2) format("woff2");unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1}
+
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#F8F1E6; --surface:#FFFBF4; --s2:#F1E6D6; --s3:#E8DAC6; --line:#E0CFB8; --line-strong:#B9A58C;
+  --ink:#1F1813; --ink2:#4A3D33; --ink3:#685749;
+  --brand:#9C3A1A; --brand-hover:#83300F; --brand-ink:#FFF7EC; --brand-soft:#F7E2D4;
+  --accent:#E3A23A; --accent-ink:#1F1813; --accent-soft:#FBEBC8;
+  --night:#2A201A; --night-ink:#FBF3E7;
+  --veg:#2E7535; --nonveg:#8A4A14; --ok:#2E6B39; --ok-bg:#E3F0DF; --danger:#B42318; --danger-bg:#FBE4E0;
+  --warn-ink:#6B4A00; --warn-bg:#FBEBC8;
+  --shadow:0 1px 0 rgba(60,35,15,.06),0 6px 18px -8px rgba(60,35,15,.22);
+  --shadow-lg:0 20px 50px -18px rgba(40,20,5,.45);
+  --r:16px; --r-sm:12px; --nav-h:68px; --bar-h:68px;
+  --font:"Inter","Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lh:1.45;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#17110D; --surface:#211913; --s2:#2D231B; --s3:#382B21; --line:#3D3026; --line-strong:#6A5747;
+  --ink:#F5EBDD; --ink2:#D5C5B2; --ink3:#AE9C89;
+  --brand:#EC9470; --brand-hover:#F3A989; --brand-ink:#1F1813; --brand-soft:#3E2519;
+  --accent:#F0B65A; --accent-ink:#1F1813; --accent-soft:#3B2E12;
+  --night:#F5EBDD; --night-ink:#1F1813;
+  --veg:#6FBF73; --nonveg:#D99A5B; --ok:#7CC88A; --ok-bg:#1F3324; --danger:#FF8A7A; --danger-bg:#3A1C17;
+  --warn-ink:#F5D58A; --warn-bg:#3B2E12;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 22px -10px rgba(0,0,0,.7);
+  --shadow-lg:0 24px 60px -20px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+html[lang="bn"]{--lh:1.6}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:var(--lh);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.2;color:var(--ink);letter-spacing:-.01em}
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3{line-height:1.4;letter-spacing:0}
+p{margin:0}
+.num,.money{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.money{text-align:right}
+.muted{color:var(--ink2)}
+.hint{color:var(--ink3);font-size:.875rem}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg.i.sm{width:18px;height:18px}
+svg.i.lg{width:28px;height:28px}
+svg.i.rot{transform:rotate(90deg)}
+[hidden]{display:none!important}
+
+/* ---------- Buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:600;font-size:1rem;text-decoration:none;transition:background .15s,transform .06s,border-color .15s;user-select:none;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:var(--s2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+.btn.night{background:var(--night);border-color:var(--night);color:var(--night-ink)}
+.btn.night:hover{opacity:.92}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--s2)}
+.btn.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+.btn.danger:hover{background:var(--danger-bg)}
+.btn.block{width:100%}
+.btn.big{min-height:56px;font-size:1.05rem;border-radius:16px}
+.btn.icon{padding:0;width:48px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn .k{font-variant-numeric:tabular-nums}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>span,.lbl{font-size:.875rem;font-weight:600;color:var(--ink2)}
+.input,select.input,textarea.input{min-height:48px;width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:1rem}
+textarea.input{min-height:84px;resize:vertical}
+.input::placeholder{color:var(--ink3);opacity:1}
+.input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.input.money{text-align:right;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:12px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.seg{display:inline-flex;background:var(--s2);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{min-height:44px;min-width:48px;padding:0 14px;border:0;border-radius:10px;background:transparent;font-weight:600;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.switch{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{width:52px;height:30px;border-radius:30px;background:var(--s3);border:1.5px solid var(--line-strong);position:relative;flex:none;transition:background .15s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:var(--ink3);transition:transform .15s,background .15s}
+.switch input:checked+.track{background:var(--brand);border-color:var(--brand)}
+.switch input:checked+.track::after{transform:translateX(22px);background:var(--brand-ink)}
+.switch input:focus-visible+.track{outline:3px solid var(--accent);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8125rem;font-weight:600;white-space:nowrap}
+.chip.free{background:var(--ok-bg);color:var(--ok)}
+.chip.busy{background:var(--brand-soft);color:var(--brand)}
+.chip.ready{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.bad{background:var(--danger-bg);color:var(--danger)}
+.chip.plain{background:var(--s2);color:var(--ink2)}
+
+/* veg / non-veg marks (FSSAI style: circle = veg, triangle = non-veg) */
+.vmark{display:inline-grid;place-items:center;width:16px;height:16px;border:1.8px solid currentColor;border-radius:3px;flex:none}
+.vmark::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.vmark.veg{color:var(--veg)}
+.vmark.nonveg{color:var(--nonveg)}
+.vmark.nonveg::after{border-radius:0;width:0;height:0;background:none;border-left:4.5px solid transparent;border-right:4.5px solid transparent;border-bottom:8px solid currentColor}
+
+/* ---------- App shell ---------- */
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr;grid-template-columns:1fr}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brandmark{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink)}
+.brandmark .logo{width:40px;height:40px;border-radius:12px;background:var(--brand);display:grid;place-items:center;flex:none;overflow:hidden}
+.brandmark .logo img{width:100%;height:100%;object-fit:cover}
+.brandmark .t{display:flex;flex-direction:column;min-width:0}
+.brandmark .t b{font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandmark .t small{font-size:.75rem;color:var(--ink3);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+html[lang="bn"] .brandmark .t small{letter-spacing:0;text-transform:none}
+.topbar .sp{flex:1}
+.tb-btn{min-height:44px;min-width:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:700;font-size:.9rem;color:var(--ink)}
+.tb-btn:hover{background:var(--s2)}
+.layout{display:grid;grid-template-columns:1fr;min-height:0}
+#view{min-width:0;padding:14px 14px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));outline:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 24px -18px rgba(40,20,5,.5)}
+.nav a{flex:1;min-height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink2);font-size:.75rem;font-weight:600;position:relative}
+.nav a[aria-current="page"]{color:var(--brand)}
+.nav a[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--brand)}
+.nav a .badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.nav .wide-only{display:none}
+.nav a.new-btn .i{background:var(--brand);color:var(--brand-ink);border-radius:12px;width:40px;height:30px;padding:4px 9px}
+.nav a.new-btn[aria-current="page"]::before{display:none}
+
+@media (min-width:900px){
+  .layout{grid-template-columns:96px 1fr}
+  .nav{position:sticky;top:61px;height:calc(100vh - 61px);flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);box-shadow:none;padding:10px 6px;gap:4px;background:var(--bg)}
+  .nav a{flex:none;min-height:70px;border-radius:14px}
+  .nav a:hover{background:var(--s2)}
+  .nav a[aria-current="page"]{background:var(--brand-soft)}
+  .nav a[aria-current="page"]::before{top:16px;bottom:16px;left:0;right:auto;width:3px;height:auto;border-radius:0 4px 4px 0}
+  .nav .wide-only{display:flex}
+  .nav .narrow-only{display:none}
+  #view{padding:20px 24px 32px}
+}
+
+/* ---------- Page bits ---------- */
+.page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 16px}
+.page-head h1{font-size:1.5rem;font-weight:750}
+.page-head .sp{flex:1}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:560px){.page-head .head-actions{width:100%}.page-head .head-actions .btn{flex:1}.tbl th,.tbl td{padding:9px 6px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:16px}
+.section-title{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:22px 0 10px}
+html[lang="bn"] .section-title{letter-spacing:0;text-transform:none;font-size:.95rem}
+.empty{padding:36px 16px;text-align:center;color:var(--ink2)}
+.empty .i{width:44px;height:44px;color:var(--ink3);margin-bottom:8px}
+.banner{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--warn-bg);color:var(--warn-ink);margin-bottom:14px;font-weight:500;flex-wrap:wrap}
+.banner .grow{min-width:180px}
+.banner.info{background:var(--brand-soft);color:var(--ink)}
+
+/* ---------- Stat strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-width:0}
+.stat .l{font-size:.8125rem;color:var(--ink2);font-weight:600}
+.stat .v{font-size:1.35rem;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat.hero{background:var(--night);border-color:var(--night);color:var(--night-ink)}
+.stat.hero .l{color:color-mix(in srgb,var(--night-ink) 82%,transparent)}
+.stat.hero .v{color:var(--night-ink);font-size:1.6rem}
+@media (min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- Tables grid ---------- */
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ttile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:132px;padding:14px;border-radius:20px;border:2px dashed var(--line-strong);background:transparent;text-align:left;color:var(--ink);transition:transform .08s,background .15s}
+.ttile:active{transform:scale(.97)}
+.ttile:hover{background:var(--surface)}
+.ttile .tname{font-size:1.25rem;font-weight:750;letter-spacing:-.01em}
+.ttile .tmeta{margin-top:auto;display:flex;flex-direction:column;gap:2px;width:100%}
+.ttile .tamt{font-size:1.15rem;font-weight:750;font-variant-numeric:tabular-nums}
+.ttile .tdur{font-size:.8125rem;color:var(--ink2);display:flex;align-items:center;gap:4px;font-weight:600}
+.ttile.busy{border:2px solid transparent;background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.ttile.busy::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--brand)}
+.ttile.busy .tamt{color:var(--ink)}
+.ttile .free-hint{margin-top:auto;font-size:.875rem;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px}
+.ttile .rdy{position:absolute;top:12px;right:12px}
+.odr-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ocard{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;min-height:110px;color:var(--ink)}
+.ocard .top{display:flex;align-items:center;gap:8px;width:100%}
+.ocard b{font-size:1.05rem}
+.ocard .amt{font-size:1.1rem;font-weight:750;font-variant-numeric:tabular-nums;margin-top:auto}
+
+/* ---------- Order screen ---------- */
+.order-screen{display:grid;grid-template-columns:1fr;gap:16px;margin:-14px -14px 0}
+.menu-pane{padding:12px 14px calc(var(--bar-h) + 12px);min-width:0}
+.order-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.order-top h1{font-size:1.25rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order-top .sub{font-size:.8125rem;color:var(--ink2);font-weight:600}
+.searchbox{position:relative}
+.searchbox .i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink3)}
+.searchbox .input{padding-left:46px;border-radius:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line-strong);background:var(--surface);font-weight:600;color:var(--ink2);scroll-snap-align:start}
+.cat[aria-pressed="true"]{background:var(--night);border-color:var(--night);color:var(--night-ink)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.itile{position:relative;display:flex;flex-direction:column;gap:6px;min-height:104px;padding:12px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);text-align:left;color:var(--ink);transition:transform .06s,border-color .15s;overflow:hidden}
+button.itile:active{transform:scale(.96)}
+button.itile:hover{border-color:var(--brand)}
+.itile .nm{font-weight:650;font-size:.98rem;line-height:1.3;padding-right:26px}
+html[lang="bn"] .itile .nm{line-height:1.45}
+.itile .nm2{font-size:.8rem;color:var(--ink2);line-height:1.35}
+.itile .pr{margin-top:auto;font-weight:750;font-variant-numeric:tabular-nums;font-size:1.02rem;align-self:flex-end}
+.itile .vm{position:absolute;top:12px;right:12px}
+.itile .qb{position:absolute;bottom:10px;left:10px;min-width:28px;height:28px;padding:0 8px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:.85rem;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.itile.soldout{background:var(--s2);box-shadow:none;cursor:not-allowed}
+.itile.soldout .nm,.itile.soldout .pr{color:var(--ink2)}
+.itile.soldout .so{margin-top:auto;align-self:flex-start}
+.itile.split{padding-bottom:8px}
+.itile.split .qb{bottom:auto;left:auto;top:9px;right:36px}
+.itile.split .nm{padding-right:62px}
+.itile .portions{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.itile .portions button{min-height:48px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:2px;color:var(--ink)}
+.itile .portions button:hover{border-color:var(--brand)}
+.itile .portions button:active{transform:scale(.95)}
+.itile .portions small{font-size:.7rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.itile .portions b{font-size:.92rem;font-variant-numeric:tabular-nums}
+
+/* ticket (current order) — paper look with perforated edge */
+.ticket-pane{display:none}
+.ticket{position:relative;background:var(--surface);display:flex;flex-direction:column;min-height:0}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 9px 0,transparent 7px,var(--surface) 7.5px) 0 0/18px 10px repeat-x}
+.ticket-head{padding:16px 16px 10px;border-bottom:1.5px dashed var(--line-strong)}
+.ticket-head h2{font-size:1.3rem;font-weight:750}
+.ticket-head .meta{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--ink2);font-size:.85rem;font-weight:600;margin-top:4px}
+.ticket-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ticket-actions .btn{min-height:44px;padding:0 12px;font-size:.9rem;border-radius:12px}
+.lines{list-style:none;margin:0;padding:6px 10px;overflow:auto;flex:1;min-height:80px}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .ln{font-weight:650;display:flex;gap:8px;align-items:flex-start;min-width:0}
+.line .ln span{min-width:0;overflow-wrap:anywhere}
+.line .lp{font-size:.82rem;color:var(--ink2);font-variant-numeric:tabular-nums;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.line .lamt{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}
+.line .lctl{grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--bg)}
+.qty button{width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink)}
+.qty button:hover{background:var(--s2)}
+.qty button:active{background:var(--s3)}
+.qty output{min-width:34px;text-align:center;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.note-btn{min-height:48px;border-radius:12px;border:1.5px dashed var(--line-strong);background:transparent;padding:0 12px;color:var(--ink2);font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;overflow:hidden}
+.note-btn.has{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.note-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sent-tag{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--s2);color:var(--ink2)}
+.new-tag{font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--warn-ink)}
+.ticket-foot{border-top:1.5px dashed var(--line-strong);padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.tot-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.tot-row .big{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.foot-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot-btns .btn{white-space:normal;line-height:1.2;padding:4px 10px;text-align:center}
+.mbar{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--night);color:var(--night-ink);min-height:var(--bar-h);border:0;width:100%;text-align:left}
+.mbar .c{display:flex;flex-direction:column;line-height:1.2}
+.mbar .c small{font-size:.78rem;opacity:.9;font-weight:600}
+.mbar .c b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+.mbar .go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border-radius:12px;min-height:48px;padding:0 16px;font-weight:700}
+/* phone: ticket opens as full sheet */
+.ticket-pane.open{display:flex;position:fixed;inset:0;z-index:60;background:var(--bg);flex-direction:column;padding-top:env(safe-area-inset-top)}
+.ticket-pane.open .ticket{flex:1;margin-top:14px}
+.sheet-close{display:flex;align-items:center;gap:8px;padding:8px 12px}
+@media (min-width:768px){
+  .order-screen{grid-template-columns:minmax(0,1fr) minmax(330px,400px);gap:0;margin:-14px -14px 0;height:calc(100vh - 61px)}
+  .menu-pane{overflow:auto;padding-bottom:calc(var(--nav-h) + 20px)}
+  .ticket-pane,.ticket-pane.open{display:flex;position:sticky;top:61px;inset:auto;z-index:1;flex-direction:column;height:calc(100vh - 61px - var(--nav-h));background:var(--s2);padding:18px 14px 0;border-left:1px solid var(--line)}
+  .ticket-pane .ticket{flex:1;border-radius:4px 4px 0 0;box-shadow:var(--shadow);min-height:0}
+  .sheet-close,.mbar{display:none!important}
+}
+@media (min-width:900px){
+  .order-screen{margin:-20px -24px -32px}
+  .ticket-pane,.ticket-pane.open{height:calc(100vh - 61px)}
+  .menu-pane{padding:16px 20px 24px}
+}
+
+/* ---------- Checkout ---------- */
+.checkout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:900px){.checkout{grid-template-columns:minmax(0,1fr) 400px}}
+.calc-list{display:flex;flex-direction:column;gap:2px}
+.calc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-variant-numeric:tabular-nums}
+.calc-row .l{color:var(--ink2);font-weight:500}
+.calc-row .v{font-weight:650;color:var(--ink);text-align:right}
+.calc-row.minus .v{color:var(--ok)}
+.calc-row.total{border-top:2px solid var(--ink);margin-top:6px;padding-top:12px}
+.calc-row.total .l{color:var(--ink);font-weight:750;font-size:1.1rem}
+.calc-row.total .v{font-size:1.9rem;font-weight:800}
+.pay-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pay-modes button{min-height:56px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink2);font-size:.9rem}
+.pay-modes button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brand)}
+.quick-cash{display:flex;gap:8px;flex-wrap:wrap}
+.quick-cash button{min-height:48px;min-width:64px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums}
+.due{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px 12px;margin-bottom:12px;border-bottom:1.5px dashed var(--line-strong)}
+.due b{font-size:1.9rem;font-weight:800;font-variant-numeric:tabular-nums}
+.change-box{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:14px;background:var(--ok-bg);color:var(--ok);font-weight:700}
+.change-box b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.change-box.short{background:var(--danger-bg);color:var(--danger)}
+.qr-box{display:flex;gap:14px;align-items:center;padding:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.qr-box .qr{width:132px;height:132px;flex:none;background:#FFFDF8;border-radius:10px;padding:6px}
+.qr-box .qr svg,.qr-box .qr img{width:100%;height:100%;display:block}
+
+/* receipt preview on screen */
+.receipt-wrap{display:flex;justify-content:center;padding:16px;background:var(--s2);border-radius:var(--r);overflow:auto}
+.receipt-wrap .rcpt{background:#FFFDF8;color:#1F1813;box-shadow:var(--shadow-lg)}
+
+/* ---------- Lists ---------- */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:64px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);background:transparent;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.li:last-child{border-bottom:0}
+a.li:hover,button.li:hover{background:var(--s2)}
+.li .main{flex:1;min-width:0}
+.li .main b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .main small{color:var(--ink2);font-size:.82rem}
+.li .amt{font-weight:750;font-variant-numeric:tabular-nums;text-align:right}
+.li.cancelled .amt{text-decoration:line-through;color:var(--ink2)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--line-strong);font-weight:700}
+html[lang="bn"] .tbl th{text-transform:none;letter-spacing:0;font-size:.875rem}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .r{text-align:right}
+.tbl-wrap{overflow-x:auto}
+
+/* ---------- Menu admin ---------- */
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 12px;min-height:64px;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .main{flex:1;min-width:0}
+.mrow .main b{font-weight:650}
+.mrow .main small{color:var(--ink2);font-size:.82rem;display:block}
+.mrow.off .main b{color:var(--ink2)}
+
+/* ---------- Kitchen ---------- */
+.kds{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:900px){.kds{grid-template-columns:2fr 1fr}}
+.kot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+.kot{position:relative;background:#FFFDF6;color:#1F1813;border-radius:4px;padding:18px 16px 14px;box-shadow:var(--shadow);margin-top:10px}
+html[data-theme="dark"] .kot{background:#F3E8D6}
+.kot::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:radial-gradient(circle at 9px 0,transparent 7px,#FFFDF6 7.5px) 0 0/18px 10px repeat-x}
+html[data-theme="dark"] .kot::before{background:radial-gradient(circle at 9px 0,transparent 7px,#F3E8D6 7.5px) 0 0/18px 10px repeat-x}
+.kot .kh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1.5px dashed #9B8670;padding-bottom:8px;margin-bottom:8px}
+.kot .kh b{font-size:1.25rem}
+.kot .kh .t{font-size:.85rem;color:#4A3D33;font-weight:600}
+.kot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.kot li{display:flex;gap:10px;font-size:1.05rem;font-weight:600}
+.kot li .q{min-width:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.kot li .n{display:block;font-size:.85rem;font-weight:600;color:#6B4A00;background:#FBEBC8;border-radius:6px;padding:1px 6px;margin-top:2px}
+.kot .kf{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.kot .kf .btn.icon{flex:none}
+.kot .btn{border-color:#9B8670;background:#FFFBF4;color:#1F1813}
+.kot .btn.primary{background:#2E6B39;border-color:#2E6B39;color:#FFF7EC}
+.kot.cancel{outline:3px solid #B42318}
+.kot.cancel .kh b{color:#B42318}
+.kot .age{white-space:nowrap;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#EFE3D1;color:#4A3D33}
+.kot .age.late{background:#FBE4E0;color:#B42318}
+.kot.ready{opacity:.92}
+
+/* ---------- Reports ---------- */
+.chart{width:100%;height:auto;display:block}
+.chart .bar{fill:var(--brand)}
+.chart .bar:hover{fill:var(--brand-hover)}
+.chart text{fill:var(--ink2);font-size:11px;font-family:var(--font)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.bar-h{height:10px;border-radius:5px;background:var(--brand);min-width:2px}
+.rank{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank .n{font-weight:800;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rank .bar-wrap{grid-column:2/3}
+
+/* ---------- Settings ---------- */
+.set-sec{margin-bottom:18px}
+.set-sec>h2{font-size:1.1rem;font-weight:750;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.set-body{display:flex;flex-direction:column;gap:14px}
+.logo-pick{display:flex;align-items:center;gap:14px}
+.logo-pick .prev{width:72px;height:72px;border-radius:16px;background:var(--s2);border:1.5px dashed var(--line-strong);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--ink3)}
+.logo-pick .prev img{width:100%;height:100%;object-fit:contain}
+.tname-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+
+/* ---------- Setup ---------- */
+.setup{max-width:760px;margin:0 auto}
+.setup-hero{display:flex;gap:16px;align-items:center;padding:22px;border-radius:24px;background:var(--brand);color:var(--brand-ink);margin-bottom:18px;position:relative;overflow:hidden}
+.setup-hero h1{color:var(--brand-ink);font-size:1.6rem}
+.setup-hero p{opacity:.95;margin-top:4px}
+.setup-hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:var(--accent);opacity:.22}
+
+/* ---------- Modal & toast ---------- */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(25,15,8,.55);display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.modal{background:var(--surface);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:up .2s ease-out}
+.modal.wide{max-width:760px}
+.modal h2{font-size:1.25rem;font-weight:750;margin-bottom:12px;padding-right:40px}
+.modal .x{position:absolute;right:12px;top:12px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal-actions .btn{flex:1 1 auto}
+@media (min-width:640px){.modal-bg{align-items:center}.modal{border-radius:24px;padding:24px}.modal-actions .btn{flex:0 0 auto}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:.6}}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--bg);font-weight:600;color:var(--ink)}
+.picks button[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + var(--bar-h) + 18px + env(safe-area-inset-bottom));z-index:120;display:flex;flex-direction:column;gap:8px;width:min(92vw,440px);pointer-events:none}
+@media (min-width:768px){#toast{top:72px;bottom:auto;left:auto;right:20px;transform:none;width:380px}}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--night);color:var(--night-ink);box-shadow:var(--shadow-lg);font-weight:600;animation:up .2s}
+.toast button{margin-left:auto;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;min-height:40px;padding:0 12px;font-weight:700}
+
+/* ---------- Receipts (print + preview) ---------- */
+#print-root{position:fixed;left:-10000px;top:0;background:#FFFFFF;color:#000}
+.rcpt{font-family:"Inter","Hind Siliguri",Arial,sans-serif;color:#000;background:#FFF;font-size:12px;line-height:1.35;padding:3mm 2.5mm;font-variant-numeric:tabular-nums}
+.rcpt.w58{width:58mm;font-size:11px}
+.rcpt.w80{width:80mm}
+.rcpt.bn{line-height:1.55}
+.rcpt .c{text-align:center}
+.rcpt .r{text-align:right}
+.rcpt h3{font-size:1.45em;font-weight:800;text-align:center;margin:0 0 1mm;color:#000;line-height:1.2}
+.rcpt.bn h3{line-height:1.45}
+.rcpt .logo{display:block;margin:0 auto 1.5mm;max-width:22mm;max-height:16mm;filter:grayscale(1) contrast(1.4)}
+.rcpt .hr{border-top:1px dashed #000;margin:1.8mm 0}
+.rcpt .hr2{border-top:1.5px solid #000;margin:1.8mm 0}
+.rcpt .tag{display:block;text-align:center;font-weight:800;letter-spacing:.12em;font-size:1.05em;margin:1mm 0}
+.rcpt.bn .tag{letter-spacing:0}
+.rcpt table{width:100%;border-collapse:collapse}
+.rcpt td,.rcpt th{padding:.5mm 0;vertical-align:top}
+.rcpt th{font-weight:700;text-align:left;border-bottom:1px solid #000}
+.rcpt td.q,.rcpt th.q{text-align:center;width:9mm}
+.rcpt td.a,.rcpt th.a{text-align:right;width:17mm}
+.rcpt td.rt,.rcpt th.rt{text-align:right;width:13mm}
+.rcpt.w58 td.rt,.rcpt.w58 th.rt{display:none}
+.rcpt .meta td{padding:.2mm 0}
+.rcpt .sum td{padding:.4mm 0}
+.rcpt .sum td:last-child{text-align:right}
+.rcpt .grand td{font-size:1.45em;font-weight:800;padding-top:1mm}
+.rcpt .note{font-size:.9em;font-style:italic}
+.rcpt .qr{width:30mm;height:30mm;margin:1.5mm auto 0;display:block}
+.rcpt .kq{font-size:1.4em;font-weight:800;width:11mm}
+.rcpt .kitem{font-size:1.3em;font-weight:700}
+.rcpt .knote{display:block;font-size:.85em;font-weight:600}
+.rcpt .big{font-size:1.6em;font-weight:800}
+.rcpt .small{font-size:.9em}
+
+/* PDF invoice page (rendered offscreen, rasterised) */
+.pdf-host{position:fixed;left:-20000px;top:0;background:#FFFFFF;color:#1F1813;font-family:"Inter","Hind Siliguri",Arial,sans-serif;font-variant-numeric:normal;letter-spacing:0}
+.pdf-host *{font-variant-numeric:normal!important;letter-spacing:0!important}
+.inv{padding:40px 44px;font-size:13px;line-height:1.45}
+.inv.bn{line-height:1.6}
+.inv.a5{padding:28px 30px;font-size:11.5px}
+.inv .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:3px solid #9C3A1A;padding-bottom:16px}
+.inv .top img{max-width:72px;max-height:72px;object-fit:contain;margin-bottom:6px}
+.inv h1{font-size:22px;margin:0 0 4px;color:#1F1813}
+.inv .ttl{font-size:20px;font-weight:800;color:#9C3A1A;text-align:right;letter-spacing:.06em}
+.inv.bn .ttl{letter-spacing:0}
+.inv .muted{color:#4A3D33}
+.inv table{width:100%;border-collapse:collapse;margin-top:16px}
+.inv th{background:#F1E6D6;text-align:left;padding:8px 10px;font-size:.85em;text-transform:uppercase;letter-spacing:.05em;color:#4A3D33}
+.inv.bn th{text-transform:none;letter-spacing:0}
+.inv td{padding:8px 10px;border-bottom:1px solid #E0CFB8}
+.inv .r{text-align:right}
+.inv .totals{margin-left:auto;width:55%;margin-top:12px}
+.inv .totals td{border:0;padding:4px 10px}
+.inv .totals .g td{border-top:2px solid #1F1813;font-size:1.35em;font-weight:800;padding-top:8px}
+.inv .foot{margin-top:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px dashed #B9A58C;padding-top:12px}
+.inv .qr{width:96px;height:96px}
+
+@media print{
+  html,body{background:#FFF!important;height:auto}
+  body>*:not(#print-root){display:none!important}
+  #print-root{position:static!important;left:auto!important}
+  .rcpt{box-shadow:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tables" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 1.3-7.8A4 4 0 0 1 16 5.5a4 4 0 1 1 1 8.5"/><path d="M7 14v6h10v-6M7 17h10"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 14l5-5 5 5M4 3h16"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M6 3v6a6 6 0 0 0 6 6h6M6 21v-4M15 12l3 3-3 3"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 18v3h-1"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M5 8h4M5 12h4M15 12h4M15 16h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-phone-dl" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h5l4 8M9.5 9 8 6H6M14.5 9l1-3h2"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13l-1.5 11h-10z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16.5M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></symbol>
+  <symbol id="i-sendk" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v8h14v-8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-kulhad" viewBox="0 0 24 24"><path d="M5 11h14l-2 10H7z" fill="currentColor" stroke="none"/><rect x="4" y="9.5" width="16" height="2.4" rx="1.2" fill="currentColor" stroke="none"/><path d="M9 7c-.8-1 .8-2 0-3M12 7c-.8-1 .8-2 0-3M15 7c-.8-1 .8-2 0-3" stroke-width="1.6"/></symbol>
+</svg>
+
+<div id="app">
+  <header class="topbar">
+    <a class="brandmark" href="#tables" aria-label="Home">
+      <span class="logo" id="tb-logo"><svg class="i lg" style="color:var(--brand-ink)"><use href="#i-kulhad"/></svg></span>
+      <span class="t"><b id="tb-name">Chulha</b><small id="tb-sub">Chulha POS</small></span>
+    </a>
+    <span class="sp"></span>
+    <button class="tb-btn" data-act="toggleLang" id="tb-lang" aria-label="Language">EN / বাং</button>
+    <button class="tb-btn" data-act="toggleTheme" id="tb-theme" aria-label="Theme"><svg class="i sm"><use href="#i-moon"/></svg></button>
+  </header>
+  <div class="layout">
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="print-root" aria-hidden="true"></div>
+<script src="libs/qrcode.js"></script>
+<script src="libs/html2canvas.min.js" defer></script>
+<script src="libs/jspdf.umd.min.js" defer></script>
+<script>
+'use strict';
+/* =====================================================================
+   Chulha — café & restaurant billing. Plain JS, data in IndexedDB.
+   All money is stored and calculated in integer paise (₹1 = 100).
+   ===================================================================== */
+
+/* ---------- Small helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const ic = (n, cls = '') => `<svg class="i ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+const dayKey = (d = new Date()) => { d = new Date(d); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const clone = o => JSON.parse(JSON.stringify(o));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Money (integer paise, no floating point) ---------- */
+const Money = {
+  // integer division rounded half-up (away from zero for negatives)
+  divRound(a, b) { if (a < 0) return -Money.divRound(-a, b); return Math.floor((2 * a + b) / (2 * b)); },
+  // percentage given in basis points (5% = 500)
+  pct(amount, bp) { return Money.divRound(amount * bp, 10000); },
+  // "1,234.5" -> 123450 paise. Returns NaN when the text is not a number.
+  parse(str) {
+    str = String(str ?? '').replace(/[,\s₹]/g, '');
+    if (str === '' || str === '.') return 0;
+    const m = str.match(/^(-?)(\d*)(?:\.(\d*))?$/);
+    if (!m) return NaN;
+    const whole = parseInt(m[2] || '0', 10);
+    const f = m[3] || '';
+    let frac = parseInt((f + '00').slice(0, 2), 10);
+    if (f.length > 2 && +f[2] >= 5) frac += 1;
+    const v = whole * 100 + frac;
+    return m[1] ? -v : v;
+  },
+  group(n) { // Indian digit grouping 12,34,567
+    const s = String(n); if (s.length <= 3) return s;
+    return s.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(-3);
+  },
+  fmt(p, sym = true) {
+    p = Math.round(p); const neg = p < 0; p = Math.abs(p);
+    return (neg ? '−' : '') + (sym ? '₹' : '') + Money.group(Math.floor(p / 100)) + '.' + pad(p % 100);
+  },
+  plain(p) { const neg = p < 0; p = Math.abs(p); return (neg ? '-' : '') + Math.floor(p / 100) + '.' + pad(p % 100); },
+  input(p) { return p ? Money.plain(p).replace(/\.00$/, '') : ''; },
+  bp(bp) { return (bp % 100 === 0) ? String(bp / 100) : (bp / 100).toFixed(2).replace(/0$/, ''); }
+};
+
+/* ---------- Bill calculation (pure) ----------
+   discount -> service charge -> packing -> GST (CGST+SGST) -> round-off */
+function calcBill(o) {
+  const lines = (o.lines || []).filter(l => l.qty > 0);
+  const subtotal = lines.reduce((s, l) => s + l.price * l.qty, 0);
+  let discount = 0;
+  if (o.discType === 'pct') discount = Money.pct(subtotal, Math.min(Math.max(o.discVal || 0, 0), 10000));
+  else discount = Math.min(Math.max(o.discVal || 0, 0), subtotal);
+  const afterDisc = subtotal - discount;
+  const service = o.serviceOn ? Money.pct(afterDisc, Math.max(o.serviceBp || 0, 0)) : 0;
+  const packing = Math.max(o.packing || 0, 0);
+  const gross = afterDisc + service + packing;
+  let taxable = gross, cgst = 0, sgst = 0;
+  const gstBp = (o.gstOn && o.gstBp > 0) ? o.gstBp : 0;
+  if (gstBp) {
+    if (o.inclusive) { // menu prices already include GST: back-calculate
+      taxable = Money.divRound(gross * 10000, 10000 + gstBp);
+      const g = gross - taxable; cgst = Money.divRound(g, 2); sgst = g - cgst;
+    } else {
+      cgst = Money.divRound(taxable * gstBp, 20000); sgst = cgst;
+    }
+  }
+  const exact = taxable + cgst + sgst;
+  const total = Money.divRound(exact, 100) * 100;
+  return { subtotal, discount, afterDisc, service, packing, gross, taxable, cgst, sgst, gstBp, exact, roundOff: total - exact, total };
+}
+
+/* ---------- IndexedDB ---------- */
+const STORES = ['categories', 'items', 'orders', 'kots', 'bills', 'cancels'];
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('chulha-pos', 1);
+      r.onupgradeneeded = () => {
+        const d = r.result;
+        if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv', { keyPath: 'k' });
+        for (const s of STORES) if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: 'id' });
+      };
+      r.onsuccess = () => { DB.db = r.result; res(); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  all(store) { return new Promise((res, rej) => { const q = DB.db.transaction(store).objectStore(store).getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  // ops: [[store, 'put', value] | [store, 'del', id] | [store, 'clear']]
+  run(ops) {
+    return new Promise((res, rej) => {
+      const names = [...new Set(ops.map(o => o[0]))];
+      const t = DB.db.transaction(names, 'readwrite');
+      for (const [st, op, v] of ops) {
+        const os = t.objectStore(st);
+        if (op === 'put') os.put(v); else if (op === 'del') os.delete(v); else if (op === 'clear') os.clear();
+      }
+      t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  }
+};
+
+/* ---------- State ---------- */
+const DEFAULT_SETTINGS = () => ({
+  setupDone: false, name: '', address: '', phone: '', logo: '', gstin: '', gstBp: 500, inclusive: false,
+  fssai: '', upi: '', qrOnPaid: false,
+  services: { dine: true, take: true, delivery: true },
+  tables: [], packing: 1000, serviceBp: 500, footer: 'Thank you, visit again!',
+  paper: 80, printLang: 'en', autoKOT: true, uiLang: 'en', theme: 'system', billPrefix: 'B-'
+});
+const S = {
+  settings: DEFAULT_SETTINGS(), counters: { bill: 0, kot: 0, kotDay: '', token: 0, tokenDay: '' },
+  meta: { lastBackup: null, sample: false, snooze: null, dayCloses: [] },
+  categories: [], items: [], orders: [], kots: [], bills: [], cancels: []
+};
+let bc = null; try { bc = new BroadcastChannel('chulha-pos'); } catch (e) { }
+
+async function loadAll() {
+  const kv = await DB.all('kv');
+  const get = k => (kv.find(x => x.k === k) || {}).v;
+  S.settings = Object.assign(DEFAULT_SETTINGS(), get('settings') || {});
+  S.counters = Object.assign({ bill: 0, kot: 0, kotDay: '', token: 0, tokenDay: '' }, get('counters') || {});
+  S.meta = Object.assign({ lastBackup: null, sample: false, snooze: null, dayCloses: [] }, get('meta') || {});
+  for (const s of STORES) S[s] = await DB.all(s);
+  S.categories.sort((a, b) => a.sort - b.sort);
+  S.bills.sort((a, b) => a.at - b.at);
+}
+// Apply in memory + persist atomically. ops as DB.run, plus 'kv' puts as ['kv','put',{k,v}]
+async function commit(ops) {
+  for (const [st, op, v] of ops) {
+    if (st === 'kv') { if (op === 'put') S[v.k] = v.v; continue; }
+    const arr = S[st];
+    if (op === 'put') { const i = arr.findIndex(x => x.id === v.id); if (i >= 0) arr[i] = v; else arr.push(v); }
+    else if (op === 'del') { const i = arr.findIndex(x => x.id === v); if (i >= 0) arr.splice(i, 1); }
+    else if (op === 'clear') arr.length = 0;
+  }
+  try { await DB.run(ops); } catch (e) { console.error(e); toast(t('saveFailed')); }
+  if (bc) bc.postMessage('changed');
+}
+const kvOp = k => ['kv', 'put', { k, v: S[k] }];
+const saveSettings = () => commit([kvOp('settings')]);
+const saveMeta = () => commit([kvOp('meta')]);
+
+function nextKOTNo() {
+  const c = S.counters, d = dayKey();
+  if (c.kotDay !== d) { c.kotDay = d; c.kot = 0; }
+  return ++c.kot;
+}
+function nextToken() {
+  const c = S.counters, d = dayKey();
+  if (c.tokenDay !== d) { c.tokenDay = d; c.token = 0; }
+  return ++c.token;
+}
+function nextBillCode() { S.counters.bill++; return (S.settings.billPrefix || 'B-') + pad(S.counters.bill, 4); }
+
+/* ---------- i18n ---------- */
+let I18N = {};
+const lang = () => S.settings.uiLang === 'bn' ? 'bn' : 'en';
+function tr(key, l, vars) {
+  const e = I18N[key]; let s = e ? (l === 'bn' ? (e[1] || e[0]) : e[0]) : key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  return s;
+}
+const t = (key, vars) => tr(key, lang(), vars);
+const nameOf = (x, l = lang()) => (l === 'bn' ? (x.name_bn || x.name_en) : (x.name_en || x.name_bn)) || '';
+const altName = (x, l = lang()) => { const a = l === 'bn' ? x.name_en : x.name_bn; return a && a !== nameOf(x, l) ? a : ''; };
+
+/* ---------- Domain helpers ---------- */
+const tableById = id => S.settings.tables.find(x => x.id === id);
+const tableName = id => (tableById(id) || {}).name || '?';
+const orderForTable = id => S.orders.find(o => o.type === 'dine' && o.tableId === id);
+const itemById = id => S.items.find(x => x.id === id);
+const catById = id => S.categories.find(x => x.id === id);
+function orderLabel(o, l = lang()) {
+  if (!o) return '';
+  if (o.type === 'dine') return (l === 'bn' ? 'টেবিল ' : 'Table ') + tableName(o.tableId);
+  return tr(o.type === 'take' ? 'takeaway' : 'delivery', l) + ' #' + o.token;
+}
+function shortLabel(o) { return o.type === 'dine' ? tableName(o.tableId) : (o.type === 'take' ? 'TA' : 'DL') + '-' + o.token; }
+// default bill adjustments for an order (packing for takeaway/delivery, GST from settings)
+function adjFor(o) {
+  const st = S.settings, a = o.adj || {};
+  return {
+    discType: a.discType || 'amt', discVal: a.discVal || 0,
+    serviceOn: !!a.serviceOn, serviceBp: a.serviceBp ?? st.serviceBp,
+    packing: a.packing ?? (o.type === 'dine' ? 0 : st.packing),
+    gstOn: !!st.gstin && st.gstBp > 0, gstBp: st.gstBp, inclusive: !!st.inclusive
+  };
+}
+const orderCalc = o => calcBill(Object.assign({ lines: o.lines }, adjFor(o)));
+const orderQty = o => o.lines.reduce((s, l) => s + l.qty, 0);
+const unsentCount = o => o.lines.reduce((s, l) => s + Math.max(0, l.qty - l.sent), 0);
+
+function fmtTime(ts) { const d = new Date(ts); let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return `${h}:${pad(d.getMinutes())} ${ap}`; }
+function fmtDate(ts) { const d = new Date(ts); return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`; }
+function fmtDT(ts) { return fmtDate(ts) + ' ' + fmtTime(ts); }
+function fmtDur(ms, l = lang()) {
+  const m = Math.max(0, Math.floor(ms / 60000));
+  if (m < 60) return l === 'bn' ? `${m} মিনিট` : `${m} min`;
+  const h = Math.floor(m / 60), r = m % 60;
+  return l === 'bn' ? `${h} ঘ ${r} মি` : `${h} h ${r} m`;
+}
+
+/* ---------- Toast & modal ---------- */
+function toast(msg, action) {
+  const box = $('#toast'); const el = document.createElement('div'); el.className = 'toast';
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  if (action) { const b = document.createElement('button'); b.textContent = action.label; b.onclick = () => { action.fn(); el.remove(); }; el.appendChild(b); }
+  box.appendChild(el); setTimeout(() => el.remove(), action ? 4500 : 2600);
+}
+let modalStack = [];
+function openModal({ title, body, actions = [], wide = false, onClose }) {
+  const bg = document.createElement('div'); bg.className = 'modal-bg';
+  bg.innerHTML = `<div class="modal${wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}" style="position:relative">
+    <button class="btn ghost icon x" data-close aria-label="${esc(t('close'))}">${ic('x')}</button>
+    <h2>${esc(title)}</h2><div class="m-body">${body}</div>
+    ${actions.length ? `<div class="modal-actions">${actions.map((a, i) => `<button class="btn ${a.cls || ''}" data-mi="${i}">${a.label}</button>`).join('')}</div>` : ''}
+  </div>`;
+  const close = (v) => { bg.remove(); modalStack = modalStack.filter(m => m !== bg); onClose && onClose(v); };
+  bg.addEventListener('click', e => {
+    if (e.target === bg || e.target.closest('[data-close]')) close();
+    const mi = e.target.closest('[data-mi]'); if (mi) { const a = actions[+mi.dataset.mi]; const r = a.fn ? a.fn(bg) : undefined; if (r !== false) close(a.value); }
+  });
+  bg.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $('#modal-root').appendChild(bg); modalStack.push(bg);
+  const f = bg.querySelector('input,select,textarea'); if (f) setTimeout(() => f.focus(), 60); else bg.querySelector('.modal').focus?.();
+  bg.close = close;
+  return bg;
+}
+function confirmBox(msg, { ok = t('yes'), danger = false } = {}) {
+  return new Promise(res => {
+    openModal({ title: msg, body: '', onClose: v => res(v === true), actions: [{ label: esc(t('cancel')), value: false }, { label: esc(ok), cls: danger ? 'danger' : 'primary', value: true }] });
+  });
+}
+// ask for a reason (cancel item / bill). Resolves to text or null.
+function askReason(title, extra = '') {
+  return new Promise(res => {
+    const opts = ['rsnChanged', 'rsnWrong', 'rsnOut', 'rsnDelay', 'rsnOther'];
+    let picked = '', value = null;
+    const m = openModal({
+      title, onClose: () => res(value),
+      body: `${extra}<div class="lbl" style="margin-bottom:8px">${esc(t('reason'))}</div>
+        <div class="picks">${opts.map(k => `<button type="button" data-rs="${k}" aria-pressed="false">${esc(t(k))}</button>`).join('')}</div>
+        <label class="field" style="margin-top:12px"><span>${esc(t('reasonDetail'))}</span><input class="input" id="rs-text" maxlength="120"></label>`,
+      actions: [{ label: esc(t('back')) }, {
+        label: esc(t('confirmCancel')), cls: 'danger', fn: (bg) => {
+          const txt = $('#rs-text', bg).value.trim();
+          const v = [picked && picked !== 'rsnOther' ? t(picked) : '', txt].filter(Boolean).join(' — ');
+          if (!v) { toast(t('pickReason')); return false; }
+          value = v;
+        }
+      }]
+    });
+    m.addEventListener('click', e => {
+      const b = e.target.closest('[data-rs]'); if (!b) return;
+      picked = b.dataset.rs; $$('[data-rs]', m).forEach(x => x.setAttribute('aria-pressed', x === b));
+    });
+  });
+}
+
+/* ---------- Translations: key: [English, বাংলা] ---------- */
+I18N = {
+  appTag: ['Café billing', 'ক্যাফে বিলিং'],
+  navTables: ['Tables', 'টেবিল'], navNew: ['New order', 'নতুন অর্ডার'], navKitchen: ['Kitchen', 'রান্নাঘর'], navBills: ['Bills', 'বিল'],
+  navReports: ['Reports', 'রিপোর্ট'], navMenu: ['Menu', 'মেনু'], navSettings: ['Settings', 'সেটিংস'], navMore: ['More', 'আরও'],
+  switchLang: ['Change language', 'ভাষা বদলান'], switchTheme: ['Light / dark mode', 'লাইট / ডার্ক মোড'],
+  tables: ['Tables', 'টেবিল'], takeaway: ['Takeaway', 'টেকঅ্যাওয়ে'], delivery: ['Delivery', 'ডেলিভারি'], dineIn: ['Dine-in', 'ডাইন-ইন'],
+  takeDel: ['Takeaway & delivery', 'টেকঅ্যাওয়ে ও ডেলিভারি'],
+  todaySales: ["Today's sales", 'আজকের বিক্রি'], bills: ['Bills', 'বিল'], bill: ['Bill', 'বিল'], occupied: ['Occupied', 'ভর্তি টেবিল'], occupiedOne: ['Occupied', 'ভর্তি'],
+  pendingKOT: ['Pending KOTs', 'বাকি KOT'], free: ['Free', 'খালি'], startOrder: ['Start order', 'অর্ডার শুরু'], readyN: ['{n} ready', '{n} তৈরি'],
+  itemsShort: ['items', 'টি আইটেম'], noTables: ['No tables yet. Add them in', 'এখনও কোনো টেবিল নেই। যোগ করুন'], noOpenOrders: ['No open takeaway or delivery orders', 'কোনো খোলা টেকঅ্যাওয়ে বা ডেলিভারি অর্ডার নেই'],
+  backupNever: ['You have not backed up your data yet. Keep a copy safe.', 'এখনও ডেটার ব্যাকআপ নেওয়া হয়নি। একটি কপি নিরাপদে রাখুন।'],
+  backupOld: ['Last backup was on {d}. Time for this week\'s backup.', 'শেষ ব্যাকআপ {d} তারিখে। এই সপ্তাহের ব্যাকআপ নিন।'],
+  later: ['Later', 'পরে'], backupNow: ['Back up now', 'এখনই ব্যাকআপ'],
+  newOrder: ['New order', 'নতুন অর্ডার'], takeHint: ['Parcel at the counter', 'কাউন্টার থেকে পার্সেল'], delHint: ['Name, phone and address', 'নাম, ফোন ও ঠিকানা'],
+  pickTable: ['Dine-in — pick a table', 'ডাইন-ইন — টেবিল বাছুন'], noServices: ['All services are turned off. Turn them on in Settings.', 'সব পরিষেবা বন্ধ। সেটিংসে চালু করুন।'],
+  back: ['Back', 'ফিরে যান'], searchMenu: ['Search menu…', 'মেনুতে খুঁজুন…'], categories: ['Categories', 'বিভাগ'], currentOrder: ['Current order', 'চলতি অর্ডার'],
+  backToMenu: ['Back to menu', 'মেনুতে ফিরুন'], popular: ['★ Popular', '★ জনপ্রিয়'], veg: ['Veg', 'নিরামিষ'], nonVeg: ['Non-veg', 'আমিষ'],
+  noMatch: ['No items match your search', 'খোঁজার সাথে কোনো আইটেম মিলল না'], menuEmpty: ['The menu is empty', 'মেনু খালি'], addItems: ['Add menu items', 'মেনু আইটেম যোগ করুন'],
+  soldOut: ['Sold out', 'শেষ হয়ে গেছে'], inOrder: ['in order', 'অর্ডারে আছে'], half: ['Half', 'হাফ'], full: ['Full', 'ফুল'],
+  opened: ['Opened', 'শুরু'], newOrderHint: ['New order — tap items to add', 'নতুন অর্ডার — আইটেমে চাপ দিন'],
+  sentN: ['{n} sent', '{n} পাঠানো'], newN: ['{n} new', '{n} নতুন'], less: ['Decrease', 'কমান'], more: ['Increase', 'বাড়ান'], addNote: ['Add note', 'নোট যোগ'],
+  move: ['Move', 'সরান'], merge: ['Merge', 'একসাথে করুন'], customer: ['Customer', 'গ্রাহক'], cancelOrder: ['Cancel order', 'অর্ডার বাতিল'],
+  tapToAdd: ['Tap menu items to add them here', 'মেনু আইটেমে চাপ দিলে এখানে যোগ হবে'], subtotal: ['Subtotal', 'উপমোট'],
+  packing: ['Packing charge', 'প্যাকিং চার্জ'], discount: ['Discount', 'ছাড়'], serviceCharge: ['Service charge', 'সার্ভিস চার্জ'], roundOff: ['Round off', 'রাউন্ড অফ'],
+  total: ['Total', 'মোট'], sendKitchen: ['Send to kitchen', 'রান্নাঘরে পাঠান'], genBill: ['Generate bill', 'বিল তৈরি'], viewOrder: ['View order', 'অর্ডার দেখুন'],
+  cancelItemQ: ['Cancel 1 × {n}?', '১ × {n} বাতিল করবেন?'], cancelItemHint: ['This item was already sent to the kitchen. A cancel slip goes to the kitchen and it is recorded for the owner.', 'এই আইটেম আগেই রান্নাঘরে গেছে। রান্নাঘরে বাতিল স্লিপ যাবে এবং মালিকের জন্য রেকর্ড থাকবে।'],
+  noteSent: ['Already sent to the kitchen. Add the item again with a new note.', 'আগেই রান্নাঘরে গেছে। নতুন নোট দিয়ে আইটেমটি আবার যোগ করুন।'],
+  nLessSugar: ['Less sugar', 'চিনি কম'], nNoSugar: ['No sugar', 'চিনি ছাড়া'], nExtraSpicy: ['Extra spicy', 'বেশি ঝাল'], nLessSpicy: ['Less spicy', 'ঝাল কম'], nNoOnion: ['No onion', 'পেঁয়াজ ছাড়া'], nParcel: ['Parcel', 'পার্সেল'],
+  noteFor: ['Note for {n}', '{n}-এর নোট'], note: ['Note', 'নোট'], noteSplit: ['Only the {n} not yet sent will get this note.', 'শুধু না-পাঠানো {n}টির জন্য এই নোট।'],
+  clear: ['Clear', 'মুছুন'], save: ['Save', 'সেভ করুন'], nothingNew: ['Nothing new to send', 'পাঠানোর মতো নতুন কিছু নেই'], kotSent: ['KOT #{n} sent to kitchen', 'KOT #{n} রান্নাঘরে পাঠানো হয়েছে'],
+  print: ['Print', 'প্রিন্ট'], cancelOrderQ: ['Cancel the order for {n}?', '{n}-এর অর্ডার বাতিল করবেন?'],
+  cancelOrderHint: ['Some items were already sent to the kitchen. This will be recorded with the reason.', 'কিছু আইটেম আগেই রান্নাঘরে গেছে। কারণসহ রেকর্ড থাকবে।'], orderCancelled: ['Order cancelled', 'অর্ডার বাতিল হয়েছে'],
+  moveTo: ['Move to which table?', 'কোন টেবিলে সরাবেন?'], noFreeTables: ['No free tables right now', 'এখন কোনো খালি টেবিল নেই'], moved: ['Moved {a} → {b}', '{a} থেকে {b}-তে সরানো হয়েছে'],
+  mergeInto: ['Merge {n} into…', '{n} কোন টেবিলের সাথে যোগ করবেন…'], mergeHint: ['All items move to the table you pick. This table becomes free.', 'সব আইটেম বাছাই করা টেবিলে যাবে। এই টেবিল খালি হবে।'],
+  noOtherBusy: ['No other occupied tables', 'আর কোনো ভর্তি টেবিল নেই'], mergeQ: ['Merge {a} into {b}?', '{a} কে {b}-এর সাথে যোগ করবেন?'], merged: ['Tables merged', 'টেবিল একসাথে করা হয়েছে'],
+  deliveryDetails: ['Delivery details', 'ডেলিভারির তথ্য'], custName: ['Customer name', 'গ্রাহকের নাম'], phone: ['Phone', 'ফোন'], address: ['Address', 'ঠিকানা'], skip: ['Skip', 'বাদ দিন'],
+  reason: ['Reason', 'কারণ'], reasonDetail: ['Details (optional)', 'বিস্তারিত (ঐচ্ছিক)'], confirmCancel: ['Confirm cancel', 'বাতিল নিশ্চিত'], pickReason: ['Please choose or type a reason', 'একটি কারণ বাছুন বা লিখুন'],
+  rsnChanged: ['Customer changed mind', 'গ্রাহক মত বদলেছেন'], rsnWrong: ['Wrong entry', 'ভুল এন্ট্রি'], rsnOut: ['Out of stock', 'স্টকে নেই'], rsnDelay: ['Took too long', 'অনেক দেরি'], rsnOther: ['Other', 'অন্য'],
+  yes: ['Yes', 'হ্যাঁ'], cancel: ['Cancel', 'বাতিল'], close: ['Close', 'বন্ধ'], ok: ['OK', 'ঠিক আছে'], saveFailed: ['Could not save. Storage may be full.', 'সেভ হয়নি। স্টোরেজ ভর্তি থাকতে পারে।'],
+  billFor: ['Bill — {n}', 'বিল — {n}'], unsentWarn: ['{n} item(s) not yet sent to the kitchen.', '{n}টি আইটেম এখনও রান্নাঘরে পাঠানো হয়নি।'],
+  item: ['Item', 'আইটেম'], qty: ['Qty', 'পরিমাণ'], rate: ['Rate', 'দর'], amount: ['Amount', 'টাকা'], adjustments: ['Discount & charges', 'ছাড় ও চার্জ'], summary: ['Summary', 'সারাংশ'],
+  payment: ['Payment', 'পেমেন্ট'], amountDue: ['Amount due', 'মোট দেয়'], pm_cash: ['Cash', 'নগদ'], pm_upi: ['UPI', 'ইউপিআই'], pm_card: ['Card', 'কার্ড'], pm_split: ['Split', 'ভাগ করে'],
+  settlePrint: ['Paid — print bill', 'পেমেন্ট হয়েছে — বিল প্রিন্ট'], settleOnly: ['Paid, no print', 'পেমেন্ট, প্রিন্ট ছাড়া'], preBill: ['Print pre-bill', 'আগাম বিল প্রিন্ট'],
+  noGstHint: ['No GSTIN in Settings, so this bill has no GST.', 'সেটিংসে GSTIN নেই, তাই এই বিলে GST নেই।'], taxable: ['Taxable value', 'করযোগ্য মূল্য'],
+  inclNote: ['Menu prices include GST', 'মেনুর দামে GST ধরা আছে'], cashRecv: ['Cash received', 'নগদ পাওয়া গেছে'], exact: ['Exact', 'ঠিক যত'],
+  noUpiHint: ['Add your UPI ID in Settings to show a QR here.', 'এখানে QR দেখাতে সেটিংসে UPI আইডি দিন।'], fillRest: ['Fill the rest', 'বাকিটা ভরুন'],
+  splitOk: ['Split matches the total', 'ভাগ মোটের সাথে মিলেছে'], splitLeft: ['Still to collect', 'আরও নিতে হবে'], splitOver: ['More than the total by', 'মোটের চেয়ে বেশি'],
+  changeReturn: ['Change to return', 'ফেরত দিন'], short: ['Short by', 'কম আছে'], scanToPay: ['Scan to pay', 'স্ক্যান করে পেমেন্ট'],
+  recvLess: ['Cash received is less than the amount due', 'পাওয়া নগদ বাকি টাকার চেয়ে কম'], splitMismatch: ['The split amounts must add up to the total', 'ভাগের টাকা যোগ করে মোটের সমান হতে হবে'],
+  paidBy: ['Paid by', 'পেমেন্ট:'], cashRecvShort: ['Cash received', 'নগদ পাওয়া'], preBillTag: ['PRE-BILL (NOT PAID)', 'আগাম বিল (পেমেন্ট বাকি)'], taxInvoice: ['TAX INVOICE', 'ট্যাক্স ইনভয়েস'], billTag: ['BILL', 'বিল'],
+  phShort: ['Ph:', 'ফোন:'], billNo: ['Bill No', 'বিল নং'], cancelledTag: ['CANCELLED', 'বাতিল'], kotTag: ['KITCHEN ORDER (KOT)', 'রান্নাঘরের অর্ডার (KOT)'], kotCancelTag: ['*** CANCEL — KOT ***', '*** বাতিল — KOT ***'],
+  totalItems: ['Total items', 'মোট আইটেম'], date: ['Date', 'তারিখ'], deliverTo: ['Deliver to', 'ডেলিভারি'],
+  pdfLoading: ['PDF tools are still loading, try again', 'PDF টুল লোড হচ্ছে, আবার চেষ্টা করুন'], pdfMaking: ['Making PDF…', 'PDF তৈরি হচ্ছে…'], pdfFail: ['Could not make the PDF', 'PDF তৈরি করা গেল না'],
+  searchBills: ['Bill no, table, amount or phone', 'বিল নং, টেবিল, টাকা বা ফোন'], r_today: ['Today', 'আজ'], r_yesterday: ['Yesterday', 'গতকাল'], r_week: ['7 days', '৭ দিন'], r_all: ['All', 'সব'], r_month: ['This month', 'এই মাস'], r_custom: ['Dates', 'তারিখ'],
+  noBills: ['No bills here yet', 'এখানে এখনও কোনো বিল নেই'], cancelled: ['Cancelled', 'বাতিল'],
+  paidOk: ['Payment received.', 'পেমেন্ট পাওয়া গেছে।'], tableFree: ['Table {n} is free again.', 'টেবিল {n} আবার খালি।'], done: ['Done', 'হয়ে গেছে'],
+  paper: ['Paper width', 'কাগজের মাপ'], cancelBill: ['Cancel this bill', 'এই বিল বাতিল করুন'], cancelBillQ: ['Cancel bill {n}?', 'বিল {n} বাতিল করবেন?'],
+  cancelBillHint: ['The bill stays in history marked as cancelled, and is removed from sales totals.', 'বিলটি ইতিহাসে বাতিল হিসেবে থাকবে এবং বিক্রির হিসাব থেকে বাদ যাবে।'], billCancelled: ['Bill cancelled', 'বিল বাতিল হয়েছে'],
+  kitchen: ['Kitchen', 'রান্নাঘর'], kitchenHint: ['Tip: open this page on a second tab or window — it updates live.', 'টিপ: দ্বিতীয় ট্যাব বা উইন্ডোতে এই পাতা খুলে রাখুন — নিজে থেকেই আপডেট হয়।'],
+  pending: ['Pending', 'বাকি'], ready: ['Ready', 'তৈরি'], noPending: ['No pending orders. All caught up!', 'কোনো বাকি অর্ডার নেই!'], noReady: ['Nothing marked ready yet', 'এখনও কিছু তৈরি হয়নি'],
+  markReady: ['Mark ready', 'তৈরি হয়েছে'], served: ['Served', 'পরিবেশিত'], seen: ['Seen', 'দেখেছি'], cancelShort: ['CANCEL', 'বাতিল'],
+  category: ['Category', 'বিভাগ'], moveUp: ['Move up', 'উপরে'], moveDown: ['Move down', 'নিচে'], edit: ['Edit', 'এডিট'], noItemsCat: ['No items in this category', 'এই বিভাগে কোনো আইটেম নেই'],
+  available: ['Available', 'পাওয়া যাচ্ছে'], nowAvailable: ['{n} is available', '{n} পাওয়া যাচ্ছে'], nowSoldOut: ['{n} marked sold out', '{n} শেষ হিসেবে চিহ্নিত'],
+  newCategory: ['New category', 'নতুন বিভাগ'], editCategory: ['Edit category', 'বিভাগ এডিট'], nameEn: ['Name (English)', 'নাম (ইংরেজি)'], nameBn: ['Name (Bengali)', 'নাম (বাংলা)'],
+  delete: ['Delete', 'মুছে ফেলুন'], needName: ['Please enter a name', 'একটি নাম লিখুন'], delCatItems: ['Delete this category and its {n} items?', 'এই বিভাগ ও এর {n}টি আইটেম মুছবেন?'], delCatQ: ['Delete this category?', 'এই বিভাগ মুছবেন?'],
+  addCatFirst: ['Add a category first', 'আগে একটি বিভাগ যোগ করুন'], newItem: ['New item', 'নতুন আইটেম'], editItem: ['Edit item', 'আইটেম এডিট'], type: ['Type', 'ধরন'],
+  hasHalf: ['Half / full portions', 'হাফ / ফুল পোর্শন'], halfPrice: ['Half price', 'হাফের দাম'], fullPrice: ['Full price', 'ফুলের দাম'], price: ['Price', 'দাম'],
+  needPrice: ['Please enter a valid price', 'সঠিক দাম লিখুন'], delItemQ: ['Delete {n}?', '{n} মুছবেন?'],
+  dayClose: ['Day close', 'দিনের হিসাব'], dayClosedAt: ['Day closed and printed at {t}', 'দিনের হিসাব {t}-তে প্রিন্ট হয়েছে'], netSales: ['Net sales', 'মোট বিক্রি'], avgBill: ['Average bill', 'গড় বিল'],
+  discounts: ['Discounts given', 'দেওয়া ছাড়'], gstCollected: ['GST collected', 'আদায় করা GST'], salesByHour: ['Sales by hour', 'ঘণ্টা অনুযায়ী বিক্রি'], salesByDay: ['Sales by day', 'দিন অনুযায়ী বিক্রি'],
+  topItems: ['Top-selling items', 'সবচেয়ে বেশি বিক্রি'], slowItems: ['Slow items', 'কম বিক্রি'], noSales: ['No sales in this period', 'এই সময়ে কোনো বিক্রি নেই'],
+  cancellations: ['Cancelled items & bills', 'বাতিল আইটেম ও বিল'], time: ['Time', 'সময়'], what: ['What', 'কী'], details: ['Details', 'বিস্তারিত'], noCancels: ['No cancellations in this period', 'এই সময়ে কিছু বাতিল হয়নি'],
+  ck_item: ['Item', 'আইটেম'], ck_order: ['Order', 'অর্ডার'], ck_bill: ['Bill', 'বিল'], export: ['Export', 'এক্সপোর্ট'], exportHint: ['For the selected dates', 'বাছাই করা তারিখের জন্য'],
+  from: ['From', 'থেকে'], to: ['To', 'পর্যন্ত'], salesChart: ['Sales chart', 'বিক্রির চার্ট'], dayCloseTag: ['DAY CLOSE REPORT', 'দিনের হিসাব'], printedAt: ['Printed', 'প্রিন্ট'],
+  billRange: ['Bill nos.', 'বিল নং'], byPayment: ['By payment mode', 'পেমেন্ট অনুযায়ী'], cancelledBills: ['Cancelled bills', 'বাতিল বিল'], cancelledItems: ['Cancelled items', 'বাতিল আইটেম'], signature: ['Signature', 'স্বাক্ষর'],
+  optional: ['optional', 'ঐচ্ছিক'], uploadLogo: ['Upload logo', 'লোগো আপলোড'], remove: ['Remove', 'সরান'], restName: ['Restaurant name', 'রেস্টুরেন্টের নাম'],
+  gstinHint: ['Leave empty if you are not GST-registered — bills will have no GST.', 'GST রেজিস্ট্রেশন না থাকলে খালি রাখুন — বিলে GST থাকবে না।'],
+  gstRate: ['GST rate on food', 'খাবারে GST হার'], gstRateHint: ['Split equally into CGST + SGST', 'CGST ও SGST-তে সমান ভাগ হয়'],
+  pricesIncl: ['Menu prices include GST', 'মেনুর দামে GST ধরা আছে'], pricesInclHint: ['Off: GST is added on top of the menu price', 'বন্ধ থাকলে মেনুর দামের উপর GST যোগ হবে'],
+  fssai: ['FSSAI licence number', 'FSSAI লাইসেন্স নম্বর'], upiId: ['UPI ID', 'UPI আইডি'], upiHint: ['Shows a "Scan to pay" QR with the bill amount', 'বিলের টাকাসহ "স্ক্যান করে পেমেন্ট" QR দেখায়'],
+  tableCount: ['Number of tables', 'টেবিলের সংখ্যা'], tableName: ['Table name', 'টেবিলের নাম'], tableNameHint: ['Tap a name to rename it, e.g. T1, Garden 1, AC 2', 'নাম বদলাতে চাপ দিন, যেমন T1, Garden 1, AC 2'],
+  badPercent: ['Enter a percentage between 0 and 50', '০ থেকে ৫০-এর মধ্যে শতাংশ দিন'], gstinCheck: ['Saved — but this GSTIN does not look right. Please check it.', 'সেভ হয়েছে — তবে GSTIN ঠিক মনে হচ্ছে না। একবার দেখে নিন।'],
+  saved: ['Saved', 'সেভ হয়েছে'], logoFail: ['Could not read that image', 'ছবিটি পড়া গেল না'], tableBusy: ['{n} has an open order', '{n}-এ অর্ডার চলছে'],
+  restaurant: ['Restaurant', 'রেস্টুরেন্ট'], taxPay: ['GST, licence & UPI', 'GST, লাইসেন্স ও UPI'], qrOnPaid: ['Print UPI QR on paid bills too', 'পেমেন্ট হওয়া বিলেও UPI QR প্রিন্ট'],
+  qrOnPaidHint: ['The QR always shows on pre-bills and the payment screen', 'আগাম বিল ও পেমেন্ট স্ক্রিনে QR সবসময় থাকে'], servicesTables: ['Services & tables', 'পরিষেবা ও টেবিল'],
+  packingDefault: ['Packing charge (takeaway / delivery)', 'প্যাকিং চার্জ (টেকঅ্যাওয়ে / ডেলিভারি)'], serviceRate: ['Service charge rate', 'সার্ভিস চার্জের হার'], serviceRateHint: ['Off by default — switch on per bill', 'সাধারণত বন্ধ — প্রতি বিলে চালু করা যায়'],
+  printing: ['Bills & printing', 'বিল ও প্রিন্টিং'], printLang: ['Bill & KOT language', 'বিল ও KOT-এর ভাষা'], autoKOT: ['Print KOT when sending to kitchen', 'রান্নাঘরে পাঠালে KOT প্রিন্ট'],
+  autoKOTHint: ['Turn off if the kitchen uses the Kitchen screen instead', 'রান্নাঘর স্ক্রিন ব্যবহার করলে বন্ধ রাখুন'], footer: ['Bill footer note', 'বিলের নিচের লেখা'],
+  billPrefix: ['Bill number prefix', 'বিল নম্বরের শুরু'], billPrefixHint: ['Next bill: {n}', 'পরের বিল: {n}'], testPrint: ['Print a test bill', 'টেস্ট বিল প্রিন্ট'],
+  printHelp: ['Printing uses your device\'s print dialog. Pick your thermal printer and set the paper to 58 mm or 80 mm. Bengali prints correctly because the printer receives the page as an image.', 'প্রিন্ট আপনার ডিভাইসের প্রিন্ট ডায়ালগ দিয়ে হয়। থার্মাল প্রিন্টার বাছুন ও কাগজ ৫৮ বা ৮০ মিমি করুন। প্রিন্টার পাতাটি ছবি হিসেবে পায়, তাই বাংলা ঠিকঠাক ছাপা হয়।'],
+  appearance: ['Language & look', 'ভাষা ও চেহারা'], language: ['Language', 'ভাষা'], theme: ['Theme', 'থিম'], thSystem: ['Auto', 'অটো'], thLight: ['Light', 'লাইট'], thDark: ['Dark', 'ডার্ক'],
+  appInstall: ['Install the app', 'অ্যাপ ইনস্টল'], installedNow: ['The app is installed on this device', 'অ্যাপটি এই ডিভাইসে ইনস্টল আছে'], installWhy: ['Install it on your phone or tablet so it opens full-screen and works offline.', 'ফোন বা ট্যাবলেটে ইনস্টল করুন — ফুল-স্ক্রিনে খুলবে ও অফলাইনে চলবে।'],
+  installApp: ['Install app', 'অ্যাপ ইনস্টল করুন'], installShort: ['Add to your home screen', 'হোম স্ক্রিনে যোগ করুন'],
+  iosStep1: ['Open this page in Safari.', 'এই পাতাটি Safari-তে খুলুন।'], iosStep2: ['Tap the Share button (square with an arrow).', 'শেয়ার বোতামে চাপ দিন (তীরসহ চৌকো)।'], iosStep3: ['Choose "Add to Home Screen", then tap Add.', '"Add to Home Screen" বাছুন, তারপর Add চাপুন।'],
+  iosNote: ['On iPhone, apps are installed from the Share menu.', 'iPhone-এ শেয়ার মেনু থেকে অ্যাপ ইনস্টল হয়।'],
+  andStep1: ['Open this page in Chrome.', 'এই পাতাটি Chrome-এ খুলুন।'], andStep2: ['Tap the ⋮ menu at the top right.', 'উপরে ডানদিকে ⋮ মেনুতে চাপ দিন।'], andStep3: ['Choose "Install app" or "Add to Home screen".', '"Install app" বা "Add to Home screen" বাছুন।'],
+  dataSafety: ['Data safety', 'ডেটার সুরক্ষা'], dataWhere: ['All data stays in this browser on this device. Back up every week and keep the file somewhere safe (Google Drive, WhatsApp to yourself, pen drive).', 'সব ডেটা এই ডিভাইসের ব্রাউজারেই থাকে। প্রতি সপ্তাহে ব্যাকআপ নিন ও ফাইলটি নিরাপদে রাখুন (Google Drive, নিজেকে WhatsApp, পেন ড্রাইভ)।'],
+  lastBackup: ['Last backup', 'শেষ ব্যাকআপ'], never: ['never', 'কখনও না'], persistOn: ['Storage protected', 'স্টোরেজ সুরক্ষিত'], persistOff: ['Browser may clear data if space runs low', 'জায়গা কমলে ব্রাউজার ডেটা মুছতে পারে'],
+  restore: ['Restore from file', 'ফাইল থেকে ফেরান'], sampleOn: ['Sample menu and demo data are loaded.', 'নমুনা মেনু ও ডেমো ডেটা লোড করা আছে।'], clearSample: ['Clear sample data', 'নমুনা ডেটা মুছুন'],
+  clearSampleQ: ['Remove the sample menu and all orders, KOTs and bills made so far? Your settings and tables stay.', 'নমুনা মেনু ও এখন পর্যন্ত সব অর্ডার, KOT ও বিল মুছবেন? সেটিংস ও টেবিল থাকবে।'],
+  sampleCleared: ['Sample data cleared. Add your own menu.', 'নমুনা ডেটা মোছা হয়েছে। নিজের মেনু যোগ করুন।'], eraseAll: ['Erase all data', 'সব ডেটা মুছুন'],
+  eraseQ: ['Erase everything on this device — menu, bills, settings?', 'এই ডিভাইসের সব কিছু মুছবেন — মেনু, বিল, সেটিংস?'], eraseQ2: ['This cannot be undone. Have you taken a backup?', 'এটি আর ফেরানো যাবে না। ব্যাকআপ নিয়েছেন?'], eraseYes: ['Yes, erase', 'হ্যাঁ, মুছুন'],
+  offlineNote: ['works offline', 'অফলাইনে চলে'], backupDone: ['Backup file saved', 'ব্যাকআপ ফাইল সেভ হয়েছে'], badBackup: ['This is not a valid backup file', 'এটি সঠিক ব্যাকআপ ফাইল নয়'],
+  restoreQ: ['Replace all data on this device with the backup from {d}?', 'এই ডিভাইসের সব ডেটা {d}-এর ব্যাকআপ দিয়ে বদলাবেন?'], restored: ['Data restored', 'ডেটা ফেরানো হয়েছে'],
+  welcome: ['Welcome! Let\'s set up your café', 'স্বাগতম! আপনার ক্যাফে সেট আপ করি'], welcomeSub: ['Takes a minute. You can change everything later in Settings.', 'এক মিনিট লাগবে। পরে সেটিংসে সব বদলানো যাবে।'],
+  setupSample: ['These fields are filled with sample values so you can try the app. Replace them with your own details.', 'অ্যাপ চালিয়ে দেখার জন্য নমুনা তথ্য দেওয়া আছে। নিজের তথ্য দিয়ে বদলে নিন।'],
+  startBilling: ['Start billing', 'বিলিং শুরু করুন'], needRestName: ['Please enter your restaurant name', 'রেস্টুরেন্টের নাম লিখুন'],
+  pendingN: ['{n} pending', '{n}টি বাকি'], reportsSub: ['Sales, day close, export', 'বিক্রি, দিনের হিসাব, এক্সপোর্ট'], settingsSub: ['Restaurant, GST, printing, backup', 'রেস্টুরেন্ট, GST, প্রিন্টিং, ব্যাকআপ'],
+  updateReady: ['A new version is ready', 'নতুন ভার্সন তৈরি'], reload: ['Reload', 'রিলোড']
+};
+
+/* =====================================================================
+   Shell, router, navigation
+   ===================================================================== */
+const VIEWS = {}, ACT = {};
+let routeKey = '';
+const NAV = [
+  { r: 'tables', i: 'tables', k: 'navTables' },
+  { r: 'new', i: 'plus', k: 'navNew', cls: 'new-btn' },
+  { r: 'kitchen', i: 'chef', k: 'navKitchen', wide: true },
+  { r: 'bills', i: 'receipt', k: 'navBills' },
+  { r: 'reports', i: 'chart', k: 'navReports', wide: true },
+  { r: 'menu', i: 'book', k: 'navMenu' },
+  { r: 'settings', i: 'gear', k: 'navSettings', wide: true },
+  { r: 'more', i: 'more', k: 'navMore', narrow: true }
+];
+function navActive(name) {
+  return ({ order: 'tables', table: 'tables', takeaway: 'new', delivery: 'new', checkout: 'tables', bill: 'bills', setup: 'settings' })[name] || name;
+}
+function pendingKOTs() { return S.kots.filter(k => k.status === 'pending').length; }
+function renderShell(name) {
+  const st = S.settings;
+  $('#tb-name').textContent = st.name || 'Chulha';
+  $('#tb-sub').textContent = st.name ? 'Chulha POS' : t('appTag');
+  $('#tb-logo').innerHTML = st.logo ? `<img src="${st.logo}" alt="">` : `<svg class="i lg" style="color:var(--brand-ink)"><use href="#i-kulhad"/></svg>`;
+  $('#tb-lang').textContent = lang() === 'bn' ? 'English' : 'বাংলা';
+  $('#tb-lang').setAttribute('aria-label', t('switchLang'));
+  $('#tb-theme').innerHTML = ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', 'sm');
+  $('#tb-theme').setAttribute('aria-label', t('switchTheme'));
+  const act = navActive(name), pk = pendingKOTs();
+  $('#nav').hidden = name === 'setup';
+  $('#nav').innerHTML = NAV.map(n => `<a href="#${n.r}" class="${n.cls || ''} ${n.wide ? 'wide-only' : ''} ${n.narrow ? 'narrow-only' : ''}" ${act === n.r || (n.narrow && ['kitchen', 'reports', 'settings'].includes(act)) ? 'aria-current="page"' : ''}>
+    ${ic(n.i)}<span>${esc(t(n.k))}</span>${(n.r === 'kitchen' || n.r === 'more') && pk ? `<span class="badge">${pk}</span>` : ''}</a>`).join('');
+}
+function render() {
+  const raw = location.hash.slice(1) || 'tables';
+  const [name, ...args] = raw.split('/').map(decodeURIComponent);
+  if (!S.settings.setupDone && name !== 'setup') { location.replace('#setup'); return; }
+  const fresh = raw !== routeKey; routeKey = raw;
+  document.body.dataset.route = name;
+  renderShell(name);
+  (VIEWS[name] || VIEWS.tables)(...args);
+  if (fresh) { window.scrollTo(0, 0); }
+}
+function go(h) { if (location.hash === '#' + h) render(); else location.hash = h; }
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACT[el.dataset.act]; if (!fn) return;
+  e.preventDefault(); fn(el, e);
+});
+const view = () => $('#view');
+const head = (title, right = '', back = '') => `<div class="page-head">${back ? `<a class="btn ghost icon" href="${back}" aria-label="${esc(t('back'))}">${ic('back')}</a>` : ''}<h1>${esc(title)}</h1><span class="sp"></span>${right ? `<div class="head-actions">${right}</div>` : ''}</div>`;
+
+/* =====================================================================
+   Tables (home)
+   ===================================================================== */
+function todayBills() { const d = dayKey(); return S.bills.filter(b => b.status === 'paid' && dayKey(b.at) === d); }
+function backupDue() {
+  if (!S.bills.length && !S.meta.lastBackup) return false;
+  if (S.meta.snooze && Date.now() < S.meta.snooze) return false;
+  return !S.meta.lastBackup || Date.now() - S.meta.lastBackup > 7 * 864e5;
+}
+VIEWS.tables = () => {
+  const st = S.settings, tb = todayBills();
+  const sales = tb.reduce((s, b) => s + b.total, 0);
+  const busy = S.orders.filter(o => o.type === 'dine').length;
+  const others = S.orders.filter(o => o.type !== 'dine').sort((a, b) => a.openedAt - b.openedAt);
+  const right = `${st.services.take ? `<button class="btn" data-act="newTake">${ic('bag')}<span>${esc(t('takeaway'))}</span></button>` : ''}
+    ${st.services.delivery ? `<button class="btn" data-act="newDelivery">${ic('bike')}<span>${esc(t('delivery'))}</span></button>` : ''}`;
+  let html = head(t('tables'), right);
+  if (backupDue()) html += `<div class="banner">${ic('shield')}<span class="grow">${esc(S.meta.lastBackup ? t('backupOld', { d: fmtDate(S.meta.lastBackup) }) : t('backupNever'))}</span>
+    <button class="btn" data-act="snoozeBackup">${esc(t('later'))}</button><button class="btn primary" data-act="backup">${ic('download')}${esc(t('backupNow'))}</button></div>`;
+  html += `<div class="stats">
+    <div class="stat hero"><div class="l">${esc(t('todaySales'))}</div><div class="v money" style="text-align:left">${Money.fmt(sales)}</div></div>
+    <div class="stat"><div class="l">${esc(t('bills'))}</div><div class="v num">${tb.length}</div></div>
+    <div class="stat"><div class="l">${esc(t('occupied'))}</div><div class="v num">${busy} / ${st.tables.length}</div></div>
+    <div class="stat"><div class="l">${esc(t('pendingKOT'))}</div><div class="v num">${pendingKOTs()}</div></div></div>`;
+  if (st.services.dine) {
+    html += `<div class="section-title">${esc(t('dineIn'))}</div>`;
+    if (!st.tables.length) html += `<div class="card empty">${esc(t('noTables'))} <a href="#settings">${esc(t('navSettings'))}</a></div>`;
+    html += `<div class="tables">${st.tables.map(tableTile).join('')}</div>`;
+  }
+  if (st.services.take || st.services.delivery || others.length) {
+    html += `<div class="section-title">${esc(t('takeDel'))}</div>`;
+    html += others.length ? `<div class="odr-cards">${others.map(orderCard).join('')}</div>` : `<div class="card empty">${ic('bag')}<div>${esc(t('noOpenOrders'))}</div></div>`;
+  }
+  view().innerHTML = html;
+};
+function readyCount(o) { return S.kots.filter(k => k.orderId === o.id && k.status === 'ready' && k.kind === 'new').length; }
+function tableTile(tb) {
+  const o = orderForTable(tb.id);
+  if (!o) return `<button class="ttile" data-act="openTable" data-id="${tb.id}" aria-label="${esc(tb.name)} — ${esc(t('free'))}">
+    <span class="tname">${esc(tb.name)}</span><span class="chip free">${ic('check', 'sm')}${esc(t('free'))}</span>
+    <span class="free-hint">${ic('plus', 'sm')}${esc(t('startOrder'))}</span></button>`;
+  const rc = readyCount(o), c = orderCalc(o);
+  return `<button class="ttile busy" data-act="openTable" data-id="${tb.id}" aria-label="${esc(tb.name)} — ${esc(t('occupied'))}">
+    <span class="tname">${esc(tb.name)}</span><span class="chip busy">${ic('cup', 'sm')}${esc(t('occupiedOne'))}</span>
+    ${rc ? `<span class="chip ready rdy">${ic('check', 'sm')}${esc(t('readyN', { n: rc }))}</span>` : ''}
+    <span class="tmeta"><span class="tamt">${Money.fmt(c.total)}</span>
+    <span class="tdur">${ic('clock', 'sm')}<span data-since="${o.openedAt}">${fmtDur(Date.now() - o.openedAt)}</span> · ${orderQty(o)} ${esc(t('itemsShort'))}</span></span></button>`;
+}
+function orderCard(o) {
+  const c = orderCalc(o), rc = readyCount(o);
+  return `<button class="ocard" data-act="openOrder" data-id="${o.id}">
+    <span class="top">${ic(o.type === 'take' ? 'bag' : 'bike')}<b>${esc(orderLabel(o))}</b>${rc ? `<span class="chip ready" style="margin-left:auto">${ic('check', 'sm')}${esc(t('readyN', { n: rc }))}</span>` : ''}</span>
+    ${o.customer && o.customer.name ? `<span class="muted">${esc(o.customer.name)}${o.customer.phone ? ' · ' + esc(o.customer.phone) : ''}</span>` : ''}
+    <span class="tdur muted" style="display:flex;gap:4px;align-items:center;font-size:.85rem;font-weight:600">${ic('clock', 'sm')}${fmtTime(o.openedAt)} · <span data-since="${o.openedAt}">${fmtDur(Date.now() - o.openedAt)}</span></span>
+    <span class="amt">${Money.fmt(c.total)}</span></button>`;
+}
+ACT.openTable = el => go('table/' + el.dataset.id);
+ACT.openOrder = el => go('order/' + el.dataset.id);
+ACT.newTake = () => go('takeaway');
+ACT.newDelivery = () => go('delivery');
+ACT.snoozeBackup = async () => { S.meta.snooze = Date.now() + 864e5; await saveMeta(); render(); };
+setInterval(() => { $$('[data-since]').forEach(el => el.textContent = fmtDur(Date.now() - +el.dataset.since)); $$('.kot .age').forEach(updateAge); }, 30000);
+
+/* ---------- New order chooser ---------- */
+VIEWS.new = () => {
+  const st = S.settings;
+  let html = head(t('newOrder'));
+  html += `<div class="grid2" style="margin-bottom:8px">
+    ${st.services.take ? `<button class="ocard" data-act="newTake" style="min-height:120px"><span class="top">${ic('bag', 'lg')}<b style="font-size:1.25rem">${esc(t('takeaway'))}</b></span><span class="muted">${esc(t('takeHint'))}</span></button>` : ''}
+    ${st.services.delivery ? `<button class="ocard" data-act="newDelivery" style="min-height:120px"><span class="top">${ic('bike', 'lg')}<b style="font-size:1.25rem">${esc(t('delivery'))}</b></span><span class="muted">${esc(t('delHint'))}</span></button>` : ''}
+  </div>`;
+  if (st.services.dine) html += `<div class="section-title">${esc(t('pickTable'))}</div><div class="tables">${st.tables.map(tableTile).join('')}</div>`;
+  if (!st.services.dine && !st.services.take && !st.services.delivery) html += `<div class="card empty">${esc(t('noServices'))}</div>`;
+  view().innerHTML = html;
+};
+
+/* =====================================================================
+   Order screen (menu + current ticket)
+   ===================================================================== */
+const OV = { o: null, cat: 'popular', q: '' };
+function newDraft(type, tableId) { return { id: uid(), type, tableId: tableId || null, openedAt: null, lines: [], kotNos: [], token: null, customer: {}, adj: {}, draft: true }; }
+VIEWS.table = id => { if (!tableById(id)) return go('tables'); const o = orderForTable(id); if (o) { history.replaceState(null, '', '#order/' + o.id); routeKey = 'order/' + o.id; } mountOrder(o || newDraft('dine', id)); };
+VIEWS.order = id => { const o = S.orders.find(x => x.id === id); if (!o) return go('tables'); mountOrder(o); };
+VIEWS.takeaway = () => mountOrder(newDraft('take'));
+VIEWS.delivery = () => { const o = newDraft('delivery'); mountOrder(o); editCustomer(o); };
+
+async function persistOrder(o) {
+  const ops = [];
+  if (o.draft) {
+    o.draft = false; o.openedAt = Date.now();
+    if (o.type !== 'dine') { o.token = nextToken(); ops.push(kvOp('counters')); }
+    history.replaceState(null, '', '#order/' + o.id); routeKey = 'order/' + o.id;
+  }
+  ops.push(['orders', 'put', clone(o)]);
+  await commit(ops);
+  // keep reference consistent with stored copy
+  const i = S.orders.findIndex(x => x.id === o.id); if (i >= 0) S.orders[i] = o;
+}
+async function dropOrder(o) { if (!o.draft) await commit([['orders', 'del', o.id]]); o.draft = true; o.lines = []; o.kotNos = []; o.openedAt = null; }
+
+function mountOrder(o) {
+  OV.o = o; if (!OV.keep) { OV.q = ''; OV.cat = 'popular'; } OV.keep = false;
+  view().innerHTML = `<div class="order-screen">
+    <section class="menu-pane">
+      <div class="order-top"><a class="btn ghost icon" href="#tables" aria-label="${esc(t('back'))}">${ic('back')}</a>
+        <div style="min-width:0"><h1>${esc(orderLabel(o))}</h1><div class="sub" id="ot-sub"></div></div></div>
+      <div class="searchbox">${ic('search')}<input class="input" id="q" type="search" placeholder="${esc(t('searchMenu'))}" aria-label="${esc(t('searchMenu'))}" value="${esc(OV.q)}" autocomplete="off"></div>
+      <div class="cats" id="cats" role="toolbar" aria-label="${esc(t('categories'))}"></div>
+      <div class="items" id="items"></div>
+    </section>
+    <aside class="ticket-pane" id="tpane" aria-label="${esc(t('currentOrder'))}">
+      <div class="sheet-close"><button class="btn ghost" data-act="closeSheet">${ic('back')}${esc(t('backToMenu'))}</button></div>
+      <div class="ticket" id="ticket"></div>
+    </aside>
+    <button class="mbar" id="mbar" data-act="openSheet"></button>
+  </div>`;
+  $('#q').addEventListener('input', e => { OV.q = e.target.value; renderItems(); });
+  renderCats(); renderItems(); renderTicket();
+}
+function renderCats() {
+  const cats = [{ id: 'popular', label: t('popular') }, ...S.categories.map(c => ({ id: c.id, label: nameOf(c) }))];
+  $('#cats').innerHTML = cats.map(c => `<button class="cat" data-act="pickCat" data-id="${c.id}" aria-pressed="${OV.cat === c.id}">${esc(c.label)}</button>`).join('');
+}
+ACT.pickCat = el => { OV.cat = el.dataset.id; renderCats(); renderItems(); };
+function menuList() {
+  const q = OV.q.trim().toLowerCase();
+  let list = S.items.slice();
+  if (q) list = list.filter(i => (i.name_en || '').toLowerCase().includes(q) || (i.name_bn || '').includes(OV.q.trim()) || (i.code || '').toLowerCase() === q);
+  else if (OV.cat !== 'popular') list = list.filter(i => i.catId === OV.cat);
+  return list.sort((a, b) => (b.available - a.available) || ((b.orderCount || 0) - (a.orderCount || 0)) || nameOf(a).localeCompare(nameOf(b)));
+}
+function qtyInOrder(itemId) { return OV.o ? OV.o.lines.filter(l => l.itemId === itemId).reduce((s, l) => s + l.qty, 0) : 0; }
+function vmark(veg) { return `<span class="vmark ${veg ? 'veg' : 'nonveg'}" role="img" aria-label="${esc(t(veg ? 'veg' : 'nonVeg'))}" title="${esc(t(veg ? 'veg' : 'nonVeg'))}"></span>`; }
+function renderItems() {
+  const list = menuList();
+  if (!list.length) { $('#items').innerHTML = `<div class="empty" style="grid-column:1/-1">${ic('search')}<div>${esc(S.items.length ? t('noMatch') : t('menuEmpty'))}</div>${S.items.length ? '' : `<a class="btn primary" href="#menu" style="margin-top:12px">${esc(t('addItems'))}</a>`}</div>`; return; }
+  $('#items').innerHTML = list.map(i => {
+    const q = qtyInOrder(i.id), alt = altName(i);
+    const nm = `<span class="vm">${vmark(i.veg)}</span><span class="nm">${esc(nameOf(i))}</span>${alt ? `<span class="nm2">${esc(alt)}</span>` : ''}`;
+    if (!i.available) return `<div class="itile soldout" aria-disabled="true">${nm}<span class="chip plain so">${ic('ban', 'sm')}${esc(t('soldOut'))}</span></div>`;
+    const badge = q ? `<span class="qb" aria-label="${q} ${esc(t('inOrder'))}">${q}</span>` : '';
+    if (i.halfPrice) return `<div class="itile split">${nm}<div class="portions">
+      <button data-act="add" data-id="${i.id}" data-p="half" aria-label="${esc(nameOf(i))} ${esc(t('half'))}"><small>${esc(t('half'))}</small><b>${Money.fmt(i.halfPrice)}</b></button>
+      <button data-act="add" data-id="${i.id}" data-p="full" aria-label="${esc(nameOf(i))} ${esc(t('full'))}"><small>${esc(t('full'))}</small><b>${Money.fmt(i.price)}</b></button></div>${badge}</div>`;
+    return `<button class="itile" data-act="add" data-id="${i.id}" data-p="full">${nm}<span class="pr">${Money.fmt(i.price)}</span>${badge}</button>`;
+  }).join('');
+}
+function renderTicket() {
+  if (!$('#ticket')) return;
+  const o = OV.o, c = orderCalc(o), n = orderQty(o), un = unsentCount(o), st = S.settings;
+  const sub = $('#ot-sub');
+  if (sub) sub.textContent = o.openedAt ? `${t('opened')} ${fmtTime(o.openedAt)}${o.kotNos.length ? ' · KOT ' + o.kotNos.join(', ') : ''}` : t('newOrderHint');
+  const lines = o.lines.map(l => {
+    const pending = l.qty - l.sent;
+    return `<li class="line">
+      <div class="ln">${vmark(l.veg)}<span>${esc(nameOf(l))}${l.portion === 'half' ? ` <span class="chip plain">${esc(t('half'))}</span>` : ''}</span></div>
+      <div class="lamt">${Money.fmt(l.price * l.qty)}</div>
+      <div class="lp"><span>${Money.fmt(l.price)} × ${l.qty}</span>${l.sent ? `<span class="sent-tag">✓ ${esc(t('sentN', { n: l.sent }))}</span>` : ''}${pending > 0 && o.kotNos.length ? `<span class="new-tag">${esc(t('newN', { n: pending }))}</span>` : ''}</div>
+      <div class="lctl"><div class="qty"><button data-act="dec" data-lid="${l.lid}" aria-label="${esc(t('less'))}">${ic('minus')}</button><output aria-live="polite">${l.qty}</output><button data-act="inc" data-lid="${l.lid}" aria-label="${esc(t('more'))}">${ic('plus')}</button></div>
+        <button class="note-btn${l.note ? ' has' : ''}" data-act="note" data-lid="${l.lid}">${ic('note', 'sm')}<span>${esc(l.note || t('addNote'))}</span></button></div>
+    </li>`;
+  }).join('');
+  const acts = [];
+  if (!o.draft && o.type === 'dine') acts.push(`<button class="btn" data-act="moveTable">${ic('move', 'sm')}${esc(t('move'))}</button>`, `<button class="btn" data-act="mergeTable">${ic('merge', 'sm')}${esc(t('merge'))}</button>`);
+  if (o.type === 'delivery') acts.push(`<button class="btn" data-act="editCustomer">${ic('edit', 'sm')}${esc(t('customer'))}</button>`);
+  if (!o.draft) acts.push(`<button class="btn danger" data-act="cancelOrder">${ic('trash', 'sm')}${esc(t('cancelOrder'))}</button>`);
+  const cust = o.customer || {};
+  $('#ticket').innerHTML = `<div class="ticket-head"><h2>${esc(orderLabel(o))}</h2>
+      <div class="meta">${o.openedAt ? `<span>${ic('clock', 'sm')} ${esc(t('opened'))} ${fmtTime(o.openedAt)}</span>` : `<span>${esc(t('newOrderHint'))}</span>`}${o.kotNos.length ? `<span>KOT ${o.kotNos.join(', ')}</span>` : ''}</div>
+      ${o.type === 'delivery' && (cust.name || cust.phone || cust.address) ? `<div class="meta"><span>${esc([cust.name, cust.phone].filter(Boolean).join(' · '))}</span>${cust.address ? `<span>${esc(cust.address)}</span>` : ''}</div>` : ''}
+      ${acts.length ? `<div class="ticket-actions">${acts.join('')}</div>` : ''}</div>
+    ${o.lines.length ? `<ul class="lines">${lines}</ul>` : `<div class="empty lines">${ic('cup')}<div>${esc(t('tapToAdd'))}</div></div>`}
+    <div class="ticket-foot">
+      <div class="tot-row"><span class="muted">${n} ${esc(t('itemsShort'))} · ${esc(t('subtotal'))}</span><span class="num" style="font-weight:650">${Money.fmt(c.subtotal)}</span></div>
+      ${c.total !== c.subtotal ? `<div class="tot-row hint"><span>${esc([c.cgst ? 'GST' : '', c.packing ? t('packing') : '', c.discount ? t('discount') : '', c.service ? t('serviceCharge') : ''].filter(Boolean).join(', '))}${c.roundOff ? ', ' + esc(t('roundOff')) : ''}</span></div>` : ''}
+      <div class="tot-row"><b>${esc(t('total'))}</b><span class="big">${Money.fmt(c.total)}</span></div>
+      <div class="foot-btns">
+        <button class="btn night big" data-act="sendKOT" ${un ? '' : 'disabled'}>${ic('chef')}<span>${esc(t('sendKitchen'))}${un ? ` <span class="k">(${un})</span>` : ''}</span></button>
+        <button class="btn primary big" data-act="checkout" ${n ? '' : 'disabled'}>${ic('receipt')}<span>${esc(t('genBill'))}</span></button>
+      </div>
+    </div>`;
+  const mb = $('#mbar');
+  if (mb) { mb.hidden = !n; mb.innerHTML = `<span class="c"><small>${n} ${esc(t('itemsShort'))}${un && o.kotNos.length ? ' · ' + esc(t('newN', { n: un })) : ''}</small><b>${Money.fmt(c.total)}</b></span><span class="go">${esc(t('viewOrder'))}${ic('chev', 'sm')}</span>`; }
+}
+ACT.openSheet = () => { $('#tpane').classList.add('open'); document.body.style.overflow = 'hidden'; };
+ACT.closeSheet = () => { $('#tpane').classList.remove('open'); document.body.style.overflow = ''; };
+const lineBy = lid => OV.o.lines.find(l => l.lid === lid);
+
+ACT.add = async el => {
+  const it = itemById(el.dataset.id); if (!it || !it.available) return;
+  const o = OV.o, portion = el.dataset.p === 'half' ? 'half' : 'full';
+  const price = portion === 'half' ? it.halfPrice : it.price;
+  let l = o.lines.find(x => x.itemId === it.id && x.portion === portion && !x.note && x.price === price);
+  if (l) l.qty++;
+  else o.lines.push({ lid: uid(), itemId: it.id, name_en: it.name_en, name_bn: it.name_bn, veg: it.veg, portion, price, qty: 1, sent: 0, note: '' });
+  navigator.vibrate?.(8);
+  await persistOrder(o); renderItems(); renderTicket();
+};
+ACT.inc = async el => { const l = lineBy(el.dataset.lid); if (!l) return; l.qty++; await persistOrder(OV.o); renderItems(); renderTicket(); };
+ACT.dec = async el => {
+  const o = OV.o, l = lineBy(el.dataset.lid); if (!l) return;
+  if (l.qty - 1 < l.sent) { // already in the kitchen: needs a reason
+    const reason = await askReason(t('cancelItemQ', { n: nameOf(l) }), `<p class="muted" style="margin-bottom:12px">${esc(t('cancelItemHint'))}</p>`);
+    if (!reason) return;
+    l.qty--; l.sent--;
+    await logCancel('item', o, [{ name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, qty: 1, price: l.price, note: l.note }], reason);
+  } else l.qty--;
+  if (l.qty <= 0) o.lines = o.lines.filter(x => x !== l);
+  if (!o.lines.length) await dropOrder(o); else await persistOrder(o);
+  renderItems(); renderTicket();
+};
+async function logCancel(kind, o, items, reason, bill) {
+  const amount = bill ? bill.total : items.reduce((s, x) => s + x.price * x.qty, 0);
+  const rec = { id: uid(), at: Date.now(), kind, label: o ? orderLabel(o, 'en') : (bill ? bill.label : ''), orderId: o ? o.id : null, billCode: bill ? bill.code : '', items, amount, reason };
+  const ops = [['cancels', 'put', rec]];
+  let kot = null;
+  if (o && kind !== 'bill' && items.length) {
+    kot = { id: uid(), no: nextKOTNo(), day: dayKey(), orderId: o.id, label: shortLabel(o), type: o.type, at: Date.now(), kind: 'cancel', status: 'pending', reason,
+      lines: items.map(x => ({ name_en: x.name_en, name_bn: x.name_bn, portion: x.portion, qty: x.qty, note: x.note || '' })) };
+    ops.push(['kots', 'put', kot], kvOp('counters'));
+  }
+  await commit(ops);
+  if (kot && S.settings.autoKOT) printKOT(kot);
+}
+ACT.note = el => {
+  const o = OV.o, l = lineBy(el.dataset.lid); if (!l) return;
+  if (l.sent >= l.qty) { toast(t('noteSent')); return; }
+  const quick = ['nLessSugar', 'nNoSugar', 'nExtraSpicy', 'nLessSpicy', 'nNoOnion', 'nParcel'];
+  const m = openModal({
+    title: t('noteFor', { n: nameOf(l) }),
+    body: `<div class="picks" style="margin-bottom:12px">${quick.map(k => `<button type="button" data-qn="${esc(t(k))}">${esc(t(k))}</button>`).join('')}</div>
+      <label class="field"><span>${esc(t('note'))}</span><input class="input" id="note-in" maxlength="80" value="${esc(l.note)}"></label>
+      ${l.sent ? `<p class="hint" style="margin-top:8px">${esc(t('noteSplit', { n: l.qty - l.sent }))}</p>` : ''}`,
+    actions: [{ label: esc(t('clear')), fn: bg => { $('#note-in', bg).value = ''; return false; } }, {
+      label: esc(t('save')), cls: 'primary', fn: bg => {
+        const v = $('#note-in', bg).value.trim();
+        if (l.sent > 0) { const rest = l.qty - l.sent; l.qty = l.sent; o.lines.splice(o.lines.indexOf(l) + 1, 0, { ...l, lid: uid(), qty: rest, sent: 0, note: v }); }
+        else {
+          l.note = v;
+          const twin = o.lines.find(x => x !== l && x.itemId === l.itemId && x.portion === l.portion && x.note === v && x.sent === 0 && x.price === l.price);
+          if (twin) { twin.qty += l.qty; o.lines = o.lines.filter(x => x !== l); }
+        }
+        persistOrder(o).then(() => { renderTicket(); });
+      }
+    }]
+  });
+  m.addEventListener('click', e => { const b = e.target.closest('[data-qn]'); if (!b) return; const inp = $('#note-in', m); inp.value = inp.value ? inp.value + ', ' + b.dataset.qn : b.dataset.qn; });
+};
+ACT.sendKOT = async () => {
+  const o = OV.o, items = o.lines.filter(l => l.qty > l.sent);
+  if (!items.length) { toast(t('nothingNew')); return; }
+  const kot = { id: uid(), no: nextKOTNo(), day: dayKey(), orderId: o.id, label: shortLabel(o), type: o.type, at: Date.now(), kind: 'new', status: 'pending',
+    customer: o.type === 'delivery' ? o.customer : null,
+    lines: items.map(l => ({ name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, qty: l.qty - l.sent, note: l.note })) };
+  items.forEach(l => l.sent = l.qty);
+  o.kotNos.push(kot.no);
+  await commit([['kots', 'put', kot], kvOp('counters'), ['orders', 'put', clone(o)]]);
+  renderTicket(); renderShell('order');
+  toast(t('kotSent', { n: kot.no }), { label: t('print'), fn: () => printKOT(kot) });
+  if (S.settings.autoKOT) printKOT(kot);
+};
+ACT.checkout = async () => {
+  const o = OV.o; if (!orderQty(o)) return;
+  if (o.draft) await persistOrder(o);
+  ACT.closeSheet(); go('checkout/' + o.id);
+};
+ACT.cancelOrder = async () => {
+  const o = OV.o, sent = o.lines.filter(l => l.sent > 0);
+  let reason = '';
+  if (sent.length) { reason = await askReason(t('cancelOrderQ', { n: orderLabel(o) }), `<p class="muted" style="margin-bottom:12px">${esc(t('cancelOrderHint'))}</p>`); if (!reason) return; }
+  else if (!(await confirmBox(t('cancelOrderQ', { n: orderLabel(o) }), { ok: t('cancelOrder'), danger: true }))) return;
+  if (sent.length) await logCancel('order', o, sent.map(l => ({ name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, qty: l.sent, price: l.price, note: l.note })), reason);
+  await commit([['orders', 'del', o.id]]);
+  ACT.closeSheet(); toast(t('orderCancelled')); go('tables');
+};
+ACT.moveTable = () => {
+  const o = OV.o, free = S.settings.tables.filter(tb => !orderForTable(tb.id));
+  const m = openModal({ title: t('moveTo'), body: free.length ? `<div class="tables">${free.map(tb => `<button class="ttile" data-mv="${tb.id}" style="min-height:84px"><span class="tname">${esc(tb.name)}</span><span class="chip free">${ic('check', 'sm')}${esc(t('free'))}</span></button>`).join('')}</div>` : `<p class="muted">${esc(t('noFreeTables'))}</p>` });
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('[data-mv]'); if (!b) return;
+    const from = tableName(o.tableId); o.tableId = b.dataset.mv;
+    const ops = [['orders', 'put', clone(o)]];
+    S.kots.filter(k => k.orderId === o.id && k.status !== 'served').forEach(k => { k.label = shortLabel(o); ops.push(['kots', 'put', k]); });
+    await commit(ops); m.close(); toast(t('moved', { a: from, b: tableName(o.tableId) })); OV.keep = true; render();
+  });
+};
+ACT.mergeTable = () => {
+  const o = OV.o, busy = S.orders.filter(x => x.type === 'dine' && x.id !== o.id);
+  const m = openModal({ title: t('mergeInto', { n: tableName(o.tableId) }), body: busy.length ? `<p class="muted" style="margin-bottom:12px">${esc(t('mergeHint'))}</p><div class="tables">${busy.map(x => `<button class="ttile busy" data-mg="${x.id}" style="min-height:96px"><span class="tname">${esc(tableName(x.tableId))}</span><span class="tamt">${Money.fmt(orderCalc(x).total)}</span></button>`).join('')}</div>` : `<p class="muted">${esc(t('noOtherBusy'))}</p>` });
+  m.addEventListener('click', async e => {
+    const b = e.target.closest('[data-mg]'); if (!b) return;
+    const tg = S.orders.find(x => x.id === b.dataset.mg);
+    if (!(await confirmBox(t('mergeQ', { a: tableName(o.tableId), b: tableName(tg.tableId) }), { ok: t('merge') }))) return;
+    mergeOrders(o, tg); m.close();
+    const ops = [['orders', 'put', clone(tg)], ['orders', 'del', o.id]];
+    S.kots.filter(k => k.orderId === o.id).forEach(k => { k.orderId = tg.id; k.label = shortLabel(tg); ops.push(['kots', 'put', k]); });
+    await commit(ops); toast(t('merged')); go('order/' + tg.id);
+  });
+};
+function mergeOrders(src, tg) {
+  for (const l of src.lines) {
+    const tw = tg.lines.find(x => x.itemId === l.itemId && x.portion === l.portion && x.note === l.note && x.price === l.price);
+    if (tw) { tw.qty += l.qty; tw.sent += l.sent; } else tg.lines.push({ ...l, lid: uid() });
+  }
+  tg.kotNos = [...new Set([...tg.kotNos, ...src.kotNos])].sort((a, b) => a - b);
+  tg.openedAt = Math.min(tg.openedAt, src.openedAt);
+}
+function editCustomer(o) {
+  const c = o.customer || {};
+  openModal({
+    title: t('deliveryDetails'),
+    body: `<div class="set-body"><label class="field"><span>${esc(t('custName'))}</span><input class="input" id="c-name" value="${esc(c.name || '')}" autocomplete="off"></label>
+      <label class="field"><span>${esc(t('phone'))}</span><input class="input" id="c-phone" type="tel" inputmode="tel" value="${esc(c.phone || '')}"></label>
+      <label class="field"><span>${esc(t('address'))}</span><textarea class="input" id="c-addr">${esc(c.address || '')}</textarea></label></div>`,
+    actions: [{ label: esc(t('skip')) }, {
+      label: esc(t('save')), cls: 'primary', fn: bg => {
+        o.customer = { name: $('#c-name', bg).value.trim(), phone: $('#c-phone', bg).value.trim(), address: $('#c-addr', bg).value.trim() };
+        (o.draft ? Promise.resolve() : persistOrder(o)).then(renderTicket);
+      }
+    }]
+  });
+}
+ACT.editCustomer = () => editCustomer(OV.o);
+
+/* =====================================================================
+   Checkout (generate bill + payment)
+   ===================================================================== */
+const CO = { oid: null, mode: 'cash', recv: '', split: { cash: '', upi: '', card: '' }, splitRecv: '' };
+VIEWS.checkout = id => {
+  const o = S.orders.find(x => x.id === id); if (!o || !orderQty(o)) return go('tables');
+  if (CO.oid !== id) Object.assign(CO, { oid: id, mode: 'cash', recv: '', split: { cash: '', upi: '', card: '' }, splitRecv: '' });
+  const a = adjFor(o), un = unsentCount(o), st = S.settings;
+  const showPack = o.type !== 'dine' || a.packing > 0;
+  let html = head(t('billFor', { n: orderLabel(o) }), '', '#order/' + o.id);
+  if (un && o.kotNos.length) html += `<div class="banner">${ic('chef')}<span class="grow">${esc(t('unsentWarn', { n: un }))}</span><button class="btn" data-act="coSendKOT">${esc(t('sendKitchen'))}</button></div>`;
+  html += `<div class="checkout">
+    <div class="card pad">
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>${esc(t('item'))}</th><th class="r">${esc(t('qty'))}</th><th class="r">${esc(t('rate'))}</th><th class="r">${esc(t('amount'))}</th></tr></thead><tbody>
+      ${o.lines.filter(l => l.qty > 0).map(l => `<tr><td>${esc(nameOf(l))}${l.portion === 'half' ? ` <span class="chip plain">${esc(t('half'))}</span>` : ''}${l.note ? `<div class="hint">${esc(l.note)}</div>` : ''}</td><td class="r num">${l.qty}</td><td class="r num">${Money.fmt(l.price, false)}</td><td class="r num">${Money.fmt(l.price * l.qty, false)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="section-title">${esc(t('adjustments'))}</div>
+      <div class="set-body">
+        <div class="row wrap"><span class="lbl grow">${esc(t('discount'))}</span>
+          <div class="seg" role="group" aria-label="${esc(t('discount'))}"><button data-act="discType" data-v="amt" aria-pressed="${a.discType === 'amt'}">₹</button><button data-act="discType" data-v="pct" aria-pressed="${a.discType === 'pct'}">%</button></div>
+          <input class="input money" id="co-disc" inputmode="decimal" style="width:130px" placeholder="0" value="${a.discType === 'pct' ? (a.discVal ? Money.bp(a.discVal) : '') : Money.input(a.discVal)}" aria-label="${esc(t('discount'))}"></div>
+        <div class="row wrap"><label class="switch grow"><input type="checkbox" id="co-svc" ${a.serviceOn ? 'checked' : ''}><span class="track"></span><span class="lbl">${esc(t('serviceCharge'))}</span></label>
+          <input class="input money" id="co-svcp" inputmode="decimal" style="width:90px" value="${Money.bp(a.serviceBp)}" aria-label="${esc(t('serviceCharge'))} %"><span class="muted">%</span></div>
+        ${showPack ? `<div class="row wrap"><span class="lbl grow">${esc(t('packing'))}</span><input class="input money" id="co-pack" inputmode="decimal" style="width:130px" value="${Money.input(a.packing)}" placeholder="0" aria-label="${esc(t('packing'))}"></div>` : ''}
+      </div>
+      <div class="section-title">${esc(t('summary'))}</div>
+      <div class="calc-list" id="co-calc"></div>
+    </div>
+    <div class="card pad">
+      <div class="due"><span class="lbl">${esc(t('amountDue'))}</span><b id="co-due">${Money.fmt(orderCalc(o).total)}</b></div>
+      <div class="lbl" style="margin-bottom:8px">${esc(t('payment'))}</div>
+      <div class="pay-modes" role="group">${['cash', 'upi', 'card', 'split'].map(m => `<button data-act="payMode" data-v="${m}" aria-pressed="${CO.mode === m}">${ic({ cash: 'cash', upi: 'qr', card: 'card', split: 'split' }[m])}<span>${esc(t('pm_' + m))}</span></button>`).join('')}</div>
+      <div id="co-pay" style="margin-top:14px;display:flex;flex-direction:column;gap:12px"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
+        <button class="btn primary big block" data-act="settle" data-print="1">${ic('print')}${esc(t('settlePrint'))}</button>
+        <div class="foot-btns"><button class="btn" data-act="settle">${ic('check')}${esc(t('settleOnly'))}</button><button class="btn" data-act="preBill">${ic('receipt')}${esc(t('preBill'))}</button></div>
+        ${!st.gstin ? `<p class="hint">${esc(t('noGstHint'))}</p>` : ''}
+      </div>
+    </div></div>`;
+  view().innerHTML = html;
+  const save = debounce(() => persistOrder(o), 400);
+  const upd = () => {
+    o.adj = o.adj || {};
+    const dt = o.adj.discType || 'amt', dv = $('#co-disc').value;
+    o.adj.discVal = Math.max(0, (dt === 'pct' ? Money.parse(dv) : Money.parse(dv)) || 0);
+    o.adj.serviceOn = $('#co-svc').checked;
+    o.adj.serviceBp = Math.max(0, Money.parse($('#co-svcp').value) || 0);
+    if ($('#co-pack')) o.adj.packing = Math.max(0, Money.parse($('#co-pack').value) || 0);
+    renderCalc(o); renderPay(o); save();
+  };
+  ['co-disc', 'co-svcp', 'co-pack'].forEach(i => $('#' + i) && $('#' + i).addEventListener('input', upd));
+  $('#co-svc').addEventListener('change', upd);
+  renderCalc(o); renderPay(o);
+};
+function debounce(fn, ms) { let tm; return (...a) => { clearTimeout(tm); tm = setTimeout(() => fn(...a), ms); }; }
+function calcRows(c, a, l = lang(), T = k => tr(k, l)) {
+  const r = [[T('subtotal'), Money.fmt(c.subtotal)]];
+  if (c.discount) r.push([T('discount') + (a.discType === 'pct' ? ` (${Money.bp(a.discVal)}%)` : ''), '−' + Money.fmt(c.discount), 'minus']);
+  if (c.service) r.push([T('serviceCharge') + ` (${Money.bp(a.serviceBp)}%)`, Money.fmt(c.service)]);
+  if (c.packing) r.push([T('packing'), Money.fmt(c.packing)]);
+  if (c.gstBp) {
+    r.push([T('taxable'), Money.fmt(c.taxable)]);
+    r.push([`CGST @ ${Money.bp(c.gstBp / 2)}%`, Money.fmt(c.cgst)], [`SGST @ ${Money.bp(c.gstBp / 2)}%`, Money.fmt(c.sgst)]);
+  }
+  if (c.roundOff) r.push([T('roundOff'), (c.roundOff > 0 ? '+' : '') + Money.fmt(c.roundOff)]);
+  return r;
+}
+function renderCalc(o) {
+  const a = adjFor(o), c = calcBill(Object.assign({ lines: o.lines }, a));
+  $('#co-calc').innerHTML = calcRows(c, a).map(([l, v, cls]) => `<div class="calc-row ${cls || ''}"><span class="l">${esc(l)}</span><span class="v">${v}</span></div>`).join('')
+    + `<div class="calc-row total"><span class="l">${esc(t('total'))}</span><span class="v">${Money.fmt(c.total)}</span></div>`
+    + (S.settings.inclusive && c.gstBp ? `<p class="hint">${esc(t('inclNote'))}</p>` : '');
+  return c;
+}
+function renderPay(o) {
+  const c = orderCalc(o), st = S.settings, box = $('#co-pay'); let h = '';
+  if ($('#co-due')) $('#co-due').textContent = Money.fmt(c.total);
+  const qr = st.upi && (CO.mode === 'upi' || CO.mode === 'split') ? qrBlock(CO.mode === 'split' ? (Money.parse(CO.split.upi) || 0) : c.total, orderLabel(o, 'en')) : '';
+  if (CO.mode === 'cash') {
+    const recv = CO.recv === '' ? null : Money.parse(CO.recv);
+    const notes = [...new Set([c.total, ...[50, 100, 200, 500, 2000].map(n => n * 100).filter(n => n > c.total).slice(0, 3)])];
+    h += `<label class="field"><span>${esc(t('cashRecv'))}</span><input class="input money" id="co-recv" inputmode="decimal" placeholder="${Money.plain(c.total)}" value="${esc(CO.recv)}"></label>
+      <div class="quick-cash">${notes.map(n => `<button data-act="quickCash" data-v="${n}">${n === c.total ? esc(t('exact')) : Money.fmt(n).replace('.00', '')}</button>`).join('')}</div>
+      ${changeBox(recv, c.total)}`;
+  } else if (CO.mode === 'upi') {
+    h += st.upi ? qr : `<p class="hint">${esc(t('noUpiHint'))}</p>`;
+    h += `<div class="calc-row"><span class="l">${esc(t('pm_upi'))}</span><span class="v">${Money.fmt(c.total)}</span></div>`;
+  } else if (CO.mode === 'card') {
+    h += `<div class="calc-row"><span class="l">${esc(t('pm_card'))}</span><span class="v">${Money.fmt(c.total)}</span></div>`;
+  } else {
+    const parts = ['cash', 'upi', 'card'].map(m => Money.parse(CO.split[m]) || 0), sum = parts.reduce((s, x) => s + x, 0), left = c.total - sum;
+    h += ['cash', 'upi', 'card'].map(m => `<div class="row"><span class="lbl grow">${ic({ cash: 'cash', upi: 'qr', card: 'card' }[m], 'sm')} ${esc(t('pm_' + m))}</span>
+      <input class="input money" data-split="${m}" inputmode="decimal" style="width:140px" placeholder="0" value="${esc(CO.split[m])}"><button class="btn icon" data-act="fillSplit" data-v="${m}" aria-label="${esc(t('fillRest'))}" title="${esc(t('fillRest'))}">${ic('check', 'sm')}</button></div>`).join('');
+    h += `<div class="change-box ${left === 0 ? '' : 'short'}"><span>${esc(left === 0 ? t('splitOk') : left > 0 ? t('splitLeft') : t('splitOver'))}</span><b>${Money.fmt(Math.abs(left))}</b></div>`;
+    if (parts[0] > 0) {
+      const recv = CO.splitRecv === '' ? null : Money.parse(CO.splitRecv);
+      h += `<label class="field"><span>${esc(t('cashRecv'))} (${esc(t('pm_cash'))} ${Money.fmt(parts[0])})</span><input class="input money" id="co-srecv" inputmode="decimal" value="${esc(CO.splitRecv)}" placeholder="${Money.plain(parts[0])}"></label>${changeBox(recv, parts[0])}`;
+    }
+    h += qr;
+  }
+  box.innerHTML = h;
+  const r = $('#co-recv'); if (r) r.addEventListener('input', e => { CO.recv = e.target.value; const v = CO.recv === '' ? null : Money.parse(CO.recv); box.querySelector('.change-box').outerHTML = changeBox(v, c.total); });
+  const sr = $('#co-srecv'); if (sr) sr.addEventListener('input', e => { CO.splitRecv = e.target.value; const v = e.target.value === '' ? null : Money.parse(e.target.value); const cb = $$('.change-box', box); cb[cb.length - 1].outerHTML = changeBox(v, Money.parse(CO.split.cash) || 0); });
+  $$('[data-split]', box).forEach(inp => inp.addEventListener('change', e => { CO.split[e.target.dataset.split] = e.target.value; renderPay(o); }));
+}
+function changeBox(recv, due) {
+  if (recv === null || isNaN(recv)) return `<div class="change-box"><span>${esc(t('changeReturn'))}</span><b>${Money.fmt(0)}</b></div>`;
+  if (recv < due) return `<div class="change-box short"><span>${esc(t('short'))}</span><b>${Money.fmt(due - recv)}</b></div>`;
+  return `<div class="change-box"><span>${esc(t('changeReturn'))}</span><b>${Money.fmt(recv - due)}</b></div>`;
+}
+const coOrder = () => S.orders.find(x => x.id === CO.oid);
+ACT.discType = el => { const o = coOrder(); o.adj = o.adj || {}; o.adj.discType = el.dataset.v; o.adj.discVal = 0; persistOrder(o).then(render); };
+ACT.payMode = el => { CO.mode = el.dataset.v; $$('[data-act="payMode"]').forEach(b => b.setAttribute('aria-pressed', b === el)); renderPay(coOrder()); };
+ACT.quickCash = el => { CO.recv = Money.plain(+el.dataset.v); renderPay(coOrder()); };
+ACT.fillSplit = el => {
+  const o = coOrder(), c = orderCalc(o), m = el.dataset.v;
+  $$('[data-split]').forEach(i => CO.split[i.dataset.split] = i.value);
+  const others = ['cash', 'upi', 'card'].filter(x => x !== m).reduce((s, x) => s + (Money.parse(CO.split[x]) || 0), 0);
+  CO.split[m] = Money.plain(Math.max(0, c.total - others)); renderPay(o);
+};
+ACT.coSendKOT = async () => { OV.o = coOrder(); await ACT.sendKOT(); render(); };
+function qrBlock(amount, note) {
+  if (!S.settings.upi || amount <= 0) return '';
+  return `<div class="qr-box"><img class="qr" src="${qrDataURL(upiURI(amount, note))}" alt="UPI QR"><div><b>${esc(t('scanToPay'))}</b><div class="money" style="text-align:left;font-size:1.4rem;font-weight:800">${Money.fmt(amount)}</div><div class="hint">${esc(S.settings.upi)}</div></div></div>`;
+}
+function upiURI(amount, note) {
+  const st = S.settings;
+  return `upi://pay?pa=${encodeURIComponent(st.upi.trim())}&pn=${encodeURIComponent(st.name || 'Shop')}&am=${Money.plain(amount)}&cu=INR${note ? '&tn=' + encodeURIComponent(note.slice(0, 40)) : ''}`;
+}
+function qrDataURL(text) {
+  try {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const q = qrcode(0, 'M'); q.addData(text, 'Byte'); q.make();
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.createSvgTag({ cellSize: 4, margin: 8, scalable: true }));
+  } catch (e) { console.error(e); return ''; }
+}
+function billSnapshot(o, pre) {
+  const a = adjFor(o), c = calcBill(Object.assign({ lines: o.lines }, a)), st = S.settings;
+  return Object.assign({
+    orderId: o.id, type: o.type, tableId: o.tableId, token: o.token, label: orderLabel(o, 'en'), labelBn: orderLabel(o, 'bn'), customer: o.customer || {}, openedAt: o.openedAt,
+    lines: o.lines.filter(l => l.qty > 0).map(l => ({ itemId: l.itemId, name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, price: l.price, qty: l.qty, veg: l.veg })),
+    kotNos: o.kotNos.slice(), discType: a.discType, discVal: a.discVal, serviceBp: a.serviceOn ? a.serviceBp : 0, inclusive: !!(a.gstOn && a.inclusive),
+    snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer },
+    pre: !!pre, at: Date.now(), payments: [], status: pre ? 'pre' : 'paid'
+  }, c);
+}
+ACT.preBill = () => { const o = coOrder(); const b = billSnapshot(o, true); b.code = '—'; printBill(b); };
+ACT.settle = async el => {
+  const o = coOrder(); if (!o) return;
+  const b = billSnapshot(o, false), total = b.total;
+  let payments = [], cashRecv = 0, change = 0;
+  if (CO.mode === 'cash') {
+    cashRecv = CO.recv === '' ? total : Money.parse(CO.recv);
+    if (isNaN(cashRecv) || cashRecv < total) { toast(t('recvLess')); $('#co-recv')?.focus(); return; }
+    change = cashRecv - total; payments = [{ mode: 'cash', amount: total }];
+  } else if (CO.mode === 'upi' || CO.mode === 'card') payments = [{ mode: CO.mode, amount: total }];
+  else {
+    $$('[data-split]').forEach(i => CO.split[i.dataset.split] = i.value);
+    payments = ['cash', 'upi', 'card'].map(m => ({ mode: m, amount: Money.parse(CO.split[m]) || 0 })).filter(p => p.amount > 0);
+    if (payments.some(p => p.amount < 0) || payments.reduce((s, p) => s + p.amount, 0) !== total) { toast(t('splitMismatch')); return; }
+    const cashPart = (payments.find(p => p.mode === 'cash') || {}).amount || 0;
+    if (cashPart) {
+      cashRecv = CO.splitRecv === '' ? cashPart : Money.parse(CO.splitRecv);
+      if (isNaN(cashRecv) || cashRecv < cashPart) { toast(t('recvLess')); return; }
+      change = cashRecv - cashPart;
+    }
+  }
+  b.id = uid(); b.code = nextBillCode(); b.no = S.counters.bill; b.payments = payments; b.cashRecv = cashRecv; b.change = change; b.at = Date.now();
+  const ops = [['bills', 'put', b], ['orders', 'del', o.id], kvOp('counters')];
+  for (const l of b.lines) { const it = itemById(l.itemId); if (it) { it.orderCount = (it.orderCount || 0) + l.qty; ops.push(['items', 'put', it]); } }
+  await commit(ops);
+  CO.oid = null;
+  go('bill/' + b.id + '/new');
+  if (el.dataset.print) setTimeout(() => printBill(b), 150);
+};
+
+/* =====================================================================
+   Receipts, KOT, printing, PDF
+   ===================================================================== */
+function payLabel(m, l) { return tr('pm_' + m, l); }
+function receiptHTML(b, { w = S.settings.paper, l = S.settings.printLang } = {}) {
+  const T = k => tr(k, l), sn = b.snap || {}, st = S.settings, nm = x => nameOf(x, l);
+  const a = { discType: b.discType, discVal: b.discVal, serviceBp: b.serviceBp };
+  const tag = b.pre ? T('preBillTag') : (sn.gstin ? T('taxInvoice') : T('billTag'));
+  const label = l === 'bn' ? b.labelBn || b.label : b.label;
+  const rows = b.lines.map(x => `<tr><td>${esc(nm(x))}${x.portion === 'half' ? ' (' + esc(T('half')) + ')' : ''}${w == 58 ? `<br><span class="small">${x.qty} × ${Money.fmt(x.price, false)}</span>` : ''}</td><td class="q">${x.qty}</td><td class="rt">${Money.fmt(x.price, false)}</td><td class="a">${Money.fmt(x.price * x.qty, false)}</td></tr>`).join('');
+  const sums = calcRows(b, a, l).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join('');
+  const pays = b.pre ? '' : `<div class="hr"></div><table class="sum">${b.payments.map(p => `<tr><td>${esc(T('paidBy'))} ${esc(payLabel(p.mode, l))}</td><td>${Money.fmt(p.amount)}</td></tr>`).join('')}
+    ${b.cashRecv && b.payments.some(p => p.mode === 'cash') ? `<tr><td>${esc(T('cashRecvShort'))}</td><td>${Money.fmt(b.cashRecv)}</td></tr><tr><td>${esc(T('changeReturn'))}</td><td>${Money.fmt(b.change)}</td></tr>` : ''}</table>`;
+  const showQR = st.upi && (b.pre || st.qrOnPaid) && b.total > 0;
+  const cu = b.customer || {};
+  return `<div class="rcpt w${w} ${l === 'bn' ? 'bn' : ''}" lang="${l}">
+    ${st.logo ? `<img class="logo" src="${st.logo}" alt="">` : ''}
+    <h3>${esc(sn.name || '')}</h3>
+    <div class="c small">${sn.address ? esc(sn.address).replace(/\n/g, '<br>') + '<br>' : ''}${sn.phone ? esc(T('phShort')) + ' ' + esc(sn.phone) + '<br>' : ''}${sn.gstin ? 'GSTIN: ' + esc(sn.gstin) + '<br>' : ''}${sn.fssai ? 'FSSAI: ' + esc(sn.fssai) : ''}</div>
+    <div class="hr"></div><span class="tag">${esc(tag)}</span>
+    <table class="meta"><tr><td>${esc(T('billNo'))}: <b>${esc(b.code)}</b></td><td class="r">${fmtDate(b.at)}</td></tr>
+      <tr><td><b>${esc(label)}</b></td><td class="r">${fmtTime(b.at)}</td></tr>
+      ${b.kotNos && b.kotNos.length ? `<tr><td colspan="2">KOT: ${b.kotNos.join(', ')}</td></tr>` : ''}</table>
+    ${b.type === 'delivery' && (cu.name || cu.phone || cu.address) ? `<div class="small">${esc([cu.name, cu.phone].filter(Boolean).join(' · '))}${cu.address ? '<br>' + esc(cu.address) : ''}</div>` : ''}
+    <div class="hr"></div>
+    <table><thead><tr><th>${esc(T('item'))}</th><th class="q">${esc(T('qty'))}</th><th class="rt">${esc(T('rate'))}</th><th class="a">${esc(T('amount'))}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="hr"></div><table class="sum">${sums}</table>
+    <div class="hr2"></div><table class="sum grand"><tr><td>${esc(T('total'))}</td><td>${Money.fmt(b.total)}</td></tr></table>
+    ${b.inclusive ? `<div class="c small">${esc(T('inclNote'))}</div>` : ''}
+    ${pays}
+    ${b.status === 'cancelled' ? `<div class="hr"></div><span class="tag">${esc(T('cancelledTag'))}</span><div class="c small">${esc(b.cancelReason || '')}</div>` : ''}
+    ${showQR ? `<div class="hr"></div><div class="c"><b>${esc(T('scanToPay'))}</b></div><img class="qr" src="${qrDataURL(upiURI(b.total, b.code !== '—' ? b.code : label))}" alt=""><div class="c small">${esc(st.upi)}</div>` : ''}
+    ${sn.footer ? `<div class="hr"></div><div class="c">${esc(sn.footer)}</div>` : ''}
+    <div class="c small" style="margin-top:2mm">&nbsp;</div>
+  </div>`;
+}
+function kotHTML(k, { w = S.settings.paper, l = S.settings.printLang } = {}) {
+  const T = x => tr(x, l), cancel = k.kind === 'cancel';
+  const typeLbl = T(k.type === 'dine' ? 'dineIn' : k.type === 'take' ? 'takeaway' : 'delivery');
+  return `<div class="rcpt w${w} ${l === 'bn' ? 'bn' : ''}" lang="${l}">
+    <span class="tag">${esc(cancel ? T('kotCancelTag') : T('kotTag'))}</span>
+    <div class="c big">${esc(k.label)}</div>
+    <table class="meta"><tr><td>KOT <b>#${k.no}</b></td><td class="r">${fmtTime(k.at)}</td></tr><tr><td>${esc(typeLbl)}</td><td class="r">${fmtDate(k.at)}</td></tr></table>
+    <div class="hr2"></div>
+    <table>${k.lines.map(x => `<tr><td class="kq">${cancel ? '−' : ''}${x.qty}</td><td class="kitem">${esc(nameOf(x, l))}${x.portion === 'half' ? ' (' + esc(T('half')) + ')' : ''}${x.note ? `<span class="knote">» ${esc(x.note)}</span>` : ''}</td></tr>`).join('')}</table>
+    <div class="hr"></div>
+    <div class="small">${esc(T('totalItems'))}: ${k.lines.reduce((s, x) => s + x.qty, 0)}</div>
+    ${cancel && k.reason ? `<div class="small">${esc(T('reason'))}: ${esc(k.reason)}</div>` : ''}
+    ${k.customer && k.customer.name ? `<div class="small">${esc(k.customer.name)} ${esc(k.customer.phone || '')}</div>` : ''}
+    <div class="c small" style="margin-top:2mm">&nbsp;</div>
+  </div>`;
+}
+async function fontsReady(l) {
+  try {
+    const p = [document.fonts.load('400 14px Inter', 'A1₹'), document.fonts.load('800 14px Inter', 'A1₹')];
+    if (l === 'bn' || l === 'any') p.push(document.fonts.load('400 14px "Hind Siliguri"', 'অক্ষ'), document.fonts.load('700 14px "Hind Siliguri"', 'অক্ষ'), document.fonts.load('600 14px "Hind Siliguri"', 'অক্ষ'));
+    await Promise.all(p); await document.fonts.ready;
+  } catch (e) { }
+}
+async function imagesReady(root) { await Promise.all($$('img', root).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); }
+async function printHTML(html, w, l) {
+  const root = $('#print-root'); root.innerHTML = html;
+  await fontsReady(l); await imagesReady(root);
+  const el = root.firstElementChild;
+  if (w === 'a4' || w === 'a5') $('#page-style').textContent = `@page{size:${w.toUpperCase()};margin:10mm}`;
+  else { const mm = Math.ceil(el.getBoundingClientRect().height * 25.4 / 96) + 3; $('#page-style').textContent = `@page{size:${w}mm ${Math.max(mm, 40)}mm;margin:0}`; }
+  await sleep(60); window.print();
+}
+function printBill(b, w) { w = w || S.settings.paper; printHTML(receiptHTML(b, { w }), w, S.settings.printLang); }
+function printKOT(k, w) { w = w || S.settings.paper; printHTML(kotHTML(k, { w }), w, S.settings.printLang); }
+
+function invoiceHTML(b, fmt, l = S.settings.printLang) {
+  const T = k => tr(k, l), sn = b.snap || {}, st = S.settings, a = { discType: b.discType, discVal: b.discVal, serviceBp: b.serviceBp };
+  const label = l === 'bn' ? b.labelBn || b.label : b.label, cu = b.customer || {};
+  const showQR = st.upi && (b.pre || st.qrOnPaid);
+  return `<div class="inv ${fmt} ${l === 'bn' ? 'bn' : ''}" lang="${l}">
+    <div class="top"><div>${st.logo ? `<img src="${st.logo}" alt=""><br>` : ''}<h1>${esc(sn.name || '')}</h1>
+      <div class="muted">${esc(sn.address || '').replace(/\n/g, '<br>')}${sn.phone ? `<br>${esc(T('phShort'))} ${esc(sn.phone)}` : ''}${sn.gstin ? `<br>GSTIN: ${esc(sn.gstin)}` : ''}${sn.fssai ? `<br>FSSAI: ${esc(sn.fssai)}` : ''}</div></div>
+      <div style="text-align:right"><div class="ttl">${esc(b.pre ? T('preBillTag') : sn.gstin ? T('taxInvoice') : T('billTag'))}</div>
+      <div style="margin-top:8px"><b>${esc(T('billNo'))}:</b> ${esc(b.code)}<br><b>${esc(T('date'))}:</b> ${fmtDT(b.at)}<br><b>${esc(label)}</b>${b.kotNos && b.kotNos.length ? `<br>KOT: ${b.kotNos.join(', ')}` : ''}</div></div></div>
+    ${b.type === 'delivery' && (cu.name || cu.phone || cu.address) ? `<p style="margin-top:12px"><b>${esc(T('deliverTo'))}:</b> ${esc([cu.name, cu.phone, cu.address].filter(Boolean).join(', '))}</p>` : ''}
+    <table><thead><tr><th>#</th><th>${esc(T('item'))}</th><th class="r">${esc(T('qty'))}</th><th class="r">${esc(T('rate'))}</th><th class="r">${esc(T('amount'))}</th></tr></thead>
+    <tbody>${b.lines.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(nameOf(x, l))}${x.portion === 'half' ? ' (' + esc(T('half')) + ')' : ''}</td><td class="r">${x.qty}</td><td class="r">${Money.fmt(x.price)}</td><td class="r">${Money.fmt(x.price * x.qty)}</td></tr>`).join('')}</tbody></table>
+    <table class="totals">${calcRows(b, a, l).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v}</td></tr>`).join('')}<tr class="g"><td>${esc(T('total'))}</td><td class="r">${Money.fmt(b.total)}</td></tr></table>
+    ${b.inclusive ? `<p class="muted" style="text-align:right">${esc(T('inclNote'))}</p>` : ''}
+    <div class="foot"><div>${b.pre ? '' : b.payments.map(p => `${esc(T('paidBy'))} ${esc(payLabel(p.mode, l))}: <b>${Money.fmt(p.amount)}</b>`).join('<br>')}
+      ${b.status === 'cancelled' ? `<p style="color:#B42318;font-weight:800;margin-top:6px">${esc(T('cancelledTag'))} — ${esc(b.cancelReason || '')}</p>` : ''}
+      ${sn.footer ? `<p style="margin-top:10px">${esc(sn.footer)}</p>` : ''}</div>
+      ${showQR ? `<div style="text-align:center"><img class="qr" src="${qrDataURL(upiURI(b.total, b.code))}" alt=""><div class="muted" style="font-size:.85em">${esc(T('scanToPay'))}</div></div>` : ''}</div>
+  </div>`;
+}
+async function downloadPDF(b, fmt) {
+  if (!window.html2canvas || !window.jspdf) { toast(t('pdfLoading')); return; }
+  toast(t('pdfMaking'));
+  const l = S.settings.printLang; await fontsReady(l);
+  const host = document.createElement('div'); host.className = 'pdf-host'; host.style.width = (fmt === 'a4' ? 794 : 559) + 'px';
+  host.innerHTML = invoiceHTML(b, fmt, l); document.body.appendChild(host);
+  await imagesReady(host);
+  try {
+    const canvas = await html2canvas(host, { scale: 2, backgroundColor: '#FFFFFF', logging: false });
+    const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: fmt, compress: true });
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+    const slice = Math.floor(canvas.width * ph / pw);
+    for (let y = 0, page = 0; y < canvas.height; y += slice, page++) {
+      const h = Math.min(slice, canvas.height - y), c = document.createElement('canvas');
+      c.width = canvas.width; c.height = h; const cx = c.getContext('2d'); cx.fillStyle = '#FFFFFF'; cx.fillRect(0, 0, c.width, h); cx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+      if (page) pdf.addPage();
+      pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pw, h * pw / canvas.width);
+    }
+    pdf.save(`${(b.code || 'bill').replace(/[^\w-]/g, '')}-${fmt.toUpperCase()}.pdf`);
+  } catch (e) { console.error(e); toast(t('pdfFail')); }
+  host.remove();
+}
+
+/* =====================================================================
+   Bills list & bill view
+   ===================================================================== */
+const BV = { range: 'today', q: '', w: null };
+function inRange(ts, range) {
+  const d = new Date(ts), now = new Date(), s0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  if (range === 'today') return ts >= s0;
+  if (range === 'yesterday') return ts >= s0 - 864e5 && ts < s0;
+  if (range === 'week') return ts >= s0 - 6 * 864e5;
+  return true;
+}
+VIEWS.bills = () => {
+  let html = head(t('navBills'));
+  html += `<div class="row wrap" style="margin-bottom:12px"><div class="searchbox grow" style="min-width:200px">${ic('search')}<input class="input" id="bq" type="search" placeholder="${esc(t('searchBills'))}" value="${esc(BV.q)}"></div>
+    <div class="seg" role="group">${['today', 'yesterday', 'week', 'all'].map(r => `<button data-act="billRange" data-v="${r}" aria-pressed="${BV.range === r}">${esc(t('r_' + r))}</button>`).join('')}</div></div>
+    <div class="card" id="blist"></div>`;
+  view().innerHTML = html;
+  $('#bq').addEventListener('input', e => { BV.q = e.target.value; renderBillList(); });
+  renderBillList();
+};
+function renderBillList() {
+  const q = BV.q.trim().toLowerCase();
+  let list = S.bills.filter(b => inRange(b.at, q ? 'all' : BV.range));
+  if (q) list = list.filter(b => b.code.toLowerCase().includes(q) || (b.label || '').toLowerCase().includes(q) || Money.plain(b.total).startsWith(q) || (b.customer && (b.customer.phone || '').includes(q)));
+  list = list.slice().reverse().slice(0, 300);
+  $('#blist').innerHTML = list.length ? `<div class="list">${list.map(b => `<a class="li ${b.status === 'cancelled' ? 'cancelled' : ''}" href="#bill/${b.id}">
+      <span class="main"><b>${esc(b.code)} · ${esc(lang() === 'bn' ? b.labelBn || b.label : b.label)}</b><small>${fmtDT(b.at)} · ${b.payments.map(p => esc(t('pm_' + p.mode))).join(' + ')}</small></span>
+      ${b.status === 'cancelled' ? `<span class="chip bad">${ic('ban', 'sm')}${esc(t('cancelled'))}</span>` : ''}<span class="amt">${Money.fmt(b.total)}</span>${ic('chev', 'sm')}</a>`).join('')}</div>`
+    : `<div class="empty">${ic('receipt')}<div>${esc(t('noBills'))}</div></div>`;
+}
+ACT.billRange = el => { BV.range = el.dataset.v; VIEWS.bills(); };
+VIEWS.bill = (id, isNew) => {
+  const b = S.bills.find(x => x.id === id); if (!b) return go('bills');
+  const w = BV.w || S.settings.paper;
+  let html = head(`${t('bill')} ${b.code}`, '', isNew ? '#tables' : '#bills');
+  if (isNew) html += `<div class="banner info">${ic('check')}<span class="grow"><b>${esc(t('paidOk'))}</b>${b.type === 'dine' ? ' ' + esc(t('tableFree', { n: tableName(b.tableId) })) : ''}${b.change ? ` · ${esc(t('changeReturn'))}: <b class="num">${Money.fmt(b.change)}</b>` : ''}</span><a class="btn primary" href="#tables">${esc(t('done'))}</a></div>`;
+  if (b.status === 'cancelled') html += `<div class="banner" style="background:var(--danger-bg);color:var(--danger)">${ic('ban')}<span class="grow"><b>${esc(t('cancelled'))}</b> — ${esc(b.cancelReason)} (${fmtDT(b.cancelledAt)})</span></div>`;
+  html += `<div class="checkout"><div class="receipt-wrap">${receiptHTML(b, { w, l: S.settings.printLang })}</div>
+    <div class="card pad" style="display:flex;flex-direction:column;gap:12px">
+      <div class="row wrap"><span class="lbl grow">${esc(t('paper'))}</span><div class="seg">${[58, 80].map(x => `<button data-act="billW" data-v="${x}" aria-pressed="${w == x}">${x} mm</button>`).join('')}</div></div>
+      <button class="btn primary big block" data-act="printBill" data-id="${b.id}">${ic('print')}${esc(t('print'))}</button>
+      <div class="foot-btns"><button class="btn" data-act="pdf" data-id="${b.id}" data-f="a4">${ic('download')}PDF A4</button><button class="btn" data-act="pdf" data-id="${b.id}" data-f="a5">${ic('download')}PDF A5</button></div>
+      <div class="calc-row"><span class="l">${esc(t('total'))}</span><span class="v" style="font-size:1.3rem">${Money.fmt(b.total)}</span></div>
+      ${b.status === 'paid' ? `<button class="btn danger block" data-act="cancelBill" data-id="${b.id}">${ic('ban')}${esc(t('cancelBill'))}</button>` : ''}
+      ${isNew ? `<a class="btn block" href="#new">${ic('plus')}${esc(t('newOrder'))}</a>` : ''}
+    </div></div>`;
+  view().innerHTML = html;
+};
+ACT.billW = el => { BV.w = +el.dataset.v; render(); };
+ACT.printBill = el => { const b = S.bills.find(x => x.id === el.dataset.id); printBill(b, BV.w || S.settings.paper); };
+ACT.pdf = el => { const b = S.bills.find(x => x.id === el.dataset.id); downloadPDF(b, el.dataset.f); };
+ACT.cancelBill = async el => {
+  const b = S.bills.find(x => x.id === el.dataset.id);
+  const reason = await askReason(t('cancelBillQ', { n: b.code }), `<p class="muted" style="margin-bottom:12px">${esc(t('cancelBillHint'))}</p>`);
+  if (!reason) return;
+  b.status = 'cancelled'; b.cancelReason = reason; b.cancelledAt = Date.now();
+  await commit([['bills', 'put', b]]);
+  await logCancel('bill', null, b.lines.map(x => ({ name_en: x.name_en, name_bn: x.name_bn, portion: x.portion, qty: x.qty, price: x.price })), reason, b);
+  toast(t('billCancelled')); render();
+};
+
+/* =====================================================================
+   Kitchen screen
+   ===================================================================== */
+function updateAge(el) { const m = Math.floor((Date.now() - +el.dataset.at) / 60000); el.textContent = fmtDur(m * 60000); el.classList.toggle('late', m >= 15 && el.dataset.st === 'pending'); }
+function kotCard(k) {
+  const cancel = k.kind === 'cancel', ready = k.status === 'ready';
+  return `<article class="kot ${cancel ? 'cancel' : ''} ${ready ? 'ready' : ''}" aria-label="KOT ${k.no}">
+    <div class="kh"><b>${cancel ? esc(t('cancelShort')) + ' · ' : ''}${esc(k.label)}</b><span class="t">KOT #${k.no} · ${fmtTime(k.at)}</span></div>
+    <ul>${k.lines.map(x => `<li><span class="q">${cancel ? '−' : ''}${x.qty}×</span><span>${esc(nameOf(x))}${x.portion === 'half' ? ' (' + esc(t('half')) + ')' : ''}${x.note ? `<span class="n">${esc(x.note)}</span>` : ''}</span></li>`).join('')}</ul>
+    ${cancel && k.reason ? `<p style="font-size:.85rem;margin-top:8px;color:#4A3D33">${esc(t('reason'))}: ${esc(k.reason)}</p>` : ''}
+    <div class="kf"><span class="age" data-at="${k.at}" data-st="${k.status}">${fmtDur(Date.now() - k.at)}</span><span style="flex:1"></span>
+      <button class="btn icon" data-act="reprintKOT" data-id="${k.id}" aria-label="${esc(t('print'))}">${ic('print', 'sm')}</button>
+      ${k.status === 'pending' ? (cancel ? `<button class="btn primary" data-act="kotServed" data-id="${k.id}">${ic('check', 'sm')}${esc(t('seen'))}</button>` : `<button class="btn primary" data-act="kotReady" data-id="${k.id}">${ic('check', 'sm')}${esc(t('markReady'))}</button>`)
+      : `<span class="chip ready" style="background:#E3F0DF;color:#2E6B39">${ic('check', 'sm')}${esc(t('ready'))}</span><button class="btn" data-act="kotServed" data-id="${k.id}">${esc(t('served'))}</button>`}</div>
+  </article>`;
+}
+let lastPending = -1;
+VIEWS.kitchen = () => {
+  const pend = S.kots.filter(k => k.status === 'pending').sort((a, b) => a.at - b.at);
+  const ready = S.kots.filter(k => k.status === 'ready').sort((a, b) => (b.readyAt || 0) - (a.readyAt || 0)).slice(0, 24);
+  lastPending = pend.length;
+  view().innerHTML = head(t('kitchen'), `<span class="hint" style="max-width:340px">${esc(t('kitchenHint'))}</span>`) +
+    `<div class="kds"><section><div class="section-title">${esc(t('pending'))} (${pend.length})</div>${pend.length ? `<div class="kot-grid">${pend.map(kotCard).join('')}</div>` : `<div class="card empty">${ic('chef')}<div>${esc(t('noPending'))}</div></div>`}</section>
+     <section><div class="section-title">${esc(t('ready'))} (${ready.length})</div>${ready.length ? `<div class="kot-grid">${ready.map(kotCard).join('')}</div>` : `<div class="card empty">${esc(t('noReady'))}</div>`}</section></div>`;
+};
+const kotBy = id => S.kots.find(k => k.id === id);
+ACT.kotReady = async el => { const k = kotBy(el.dataset.id); k.status = 'ready'; k.readyAt = Date.now(); await commit([['kots', 'put', k]]); render(); };
+ACT.kotServed = async el => { const k = kotBy(el.dataset.id); k.status = 'served'; await commit([['kots', 'put', k]]); render(); };
+ACT.reprintKOT = el => printKOT(kotBy(el.dataset.id));
+function beep() { try { const ac = new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 880; g.gain.value = .2; o.connect(g); g.connect(ac.destination); o.start(); o.frequency.setValueAtTime(1175, ac.currentTime + .15); o.stop(ac.currentTime + .35); } catch (e) { } }
+
+/* =====================================================================
+   Menu management
+   ===================================================================== */
+VIEWS.menu = () => {
+  const right = `<button class="btn" data-act="editCat">${ic('plus')}${esc(t('category'))}</button><button class="btn primary" data-act="editItem">${ic('plus')}${esc(t('item'))}</button>`;
+  let html = head(t('navMenu'), right);
+  const groups = S.categories.map(c => ({ c, items: S.items.filter(i => i.catId === c.id) }));
+  const orphan = S.items.filter(i => !catById(i.catId));
+  if (orphan.length) groups.push({ c: { id: '', name_en: 'Other', name_bn: 'অন্যান্য' }, items: orphan });
+  if (!groups.length) html += `<div class="card empty">${ic('book')}<div>${esc(t('menuEmpty'))}</div></div>`;
+  html += groups.map(({ c, items }, gi) => `<div class="section-title row" style="justify-content:space-between"><span>${esc(nameOf(c))} · ${items.length}</span>
+      ${c.id ? `<span class="row" style="gap:4px"><button class="btn ghost icon" data-act="catMove" data-id="${c.id}" data-d="-1" aria-label="${esc(t('moveUp'))}" ${gi === 0 ? 'disabled' : ''}>${ic('back', 'sm rot')}</button><button class="btn ghost icon" data-act="catMove" data-id="${c.id}" data-d="1" aria-label="${esc(t('moveDown'))}">${ic('chev', 'sm rot')}</button><button class="btn ghost icon" data-act="editCat" data-id="${c.id}" aria-label="${esc(t('edit'))}">${ic('edit', 'sm')}</button></span>` : ''}</div>
+    <div class="card">${items.length ? items.sort((a, b) => nameOf(a).localeCompare(nameOf(b))).map(i => `<div class="mrow ${i.available ? '' : 'off'}">${vmark(i.veg)}
+      <div class="main"><b>${esc(nameOf(i))}</b><small>${altName(i) ? esc(altName(i)) + ' · ' : ''}${i.halfPrice ? `${esc(t('half'))} ${Money.fmt(i.halfPrice)} / ${esc(t('full'))} ` : ''}${Money.fmt(i.price)}${i.available ? '' : ' · ' + esc(t('soldOut'))}</small></div>
+      <label class="switch" title="${esc(t('available'))}"><input type="checkbox" data-avail="${i.id}" ${i.available ? 'checked' : ''} aria-label="${esc(t('available'))}: ${esc(nameOf(i))}"><span class="track"></span></label>
+      <button class="btn ghost icon" data-act="editItem" data-id="${i.id}" aria-label="${esc(t('edit'))}">${ic('edit')}</button></div>`).join('') : `<div class="empty">${esc(t('noItemsCat'))}</div>`}</div>`).join('');
+  view().innerHTML = html;
+  $$('[data-avail]').forEach(cb => cb.addEventListener('change', async e => {
+    const it = itemById(e.target.dataset.avail); it.available = e.target.checked; await commit([['items', 'put', it]]);
+    toast(it.available ? t('nowAvailable', { n: nameOf(it) }) : t('nowSoldOut', { n: nameOf(it) })); VIEWS.menu();
+  }));
+};
+ACT.catMove = async el => {
+  const cats = S.categories, i = cats.findIndex(c => c.id === el.dataset.id), j = i + +el.dataset.d;
+  if (j < 0 || j >= cats.length) return;
+  [cats[i], cats[j]] = [cats[j], cats[i]]; cats.forEach((c, k) => c.sort = k);
+  await commit(cats.map(c => ['categories', 'put', c])); render();
+};
+ACT.editCat = el => {
+  const c = el.dataset.id ? clone(catById(el.dataset.id)) : { id: uid(), name_en: '', name_bn: '', sort: S.categories.length };
+  const isNew = !el.dataset.id, n = S.items.filter(i => i.catId === c.id).length;
+  openModal({
+    title: isNew ? t('newCategory') : t('editCategory'),
+    body: `<div class="set-body"><label class="field"><span>${esc(t('nameEn'))}</span><input class="input" id="c-en" value="${esc(c.name_en)}"></label>
+      <label class="field"><span>${esc(t('nameBn'))}</span><input class="input" id="c-bn" value="${esc(c.name_bn)}" lang="bn"></label></div>`,
+    actions: [...(isNew ? [] : [{ label: ic('trash', 'sm') + esc(t('delete')), cls: 'danger', fn: () => { deleteCat(c, n); } }]), { label: esc(t('cancel')) }, {
+      label: esc(t('save')), cls: 'primary', fn: bg => {
+        c.name_en = $('#c-en', bg).value.trim(); c.name_bn = $('#c-bn', bg).value.trim();
+        if (!c.name_en && !c.name_bn) { toast(t('needName')); return false; }
+        commit([['categories', 'put', c]]).then(() => { S.categories.sort((a, b) => a.sort - b.sort); render(); });
+      }
+    }]
+  });
+};
+async function deleteCat(c, n) {
+  if (!(await confirmBox(n ? t('delCatItems', { n }) : t('delCatQ'), { ok: t('delete'), danger: true }))) return;
+  await commit([['categories', 'del', c.id], ...S.items.filter(i => i.catId === c.id).map(i => ['items', 'del', i.id])]); render();
+}
+ACT.editItem = el => {
+  if (!S.categories.length) { toast(t('addCatFirst')); return; }
+  const isNew = !el.dataset.id;
+  const it = isNew ? { id: uid(), name_en: '', name_bn: '', catId: (S.categories[0] || {}).id, price: 0, halfPrice: 0, veg: true, available: true, orderCount: 0 } : clone(itemById(el.dataset.id));
+  const m = openModal({
+    title: isNew ? t('newItem') : t('editItem'),
+    body: `<div class="set-body">
+      <div class="grid2"><label class="field"><span>${esc(t('nameEn'))}</span><input class="input" id="i-en" value="${esc(it.name_en)}"></label>
+      <label class="field"><span>${esc(t('nameBn'))}</span><input class="input" id="i-bn" value="${esc(it.name_bn)}" lang="bn"></label></div>
+      <label class="field"><span>${esc(t('category'))}</span><select class="input" id="i-cat">${S.categories.map(c => `<option value="${c.id}" ${c.id === it.catId ? 'selected' : ''}>${esc(nameOf(c))}</option>`).join('')}</select></label>
+      <div class="row wrap"><span class="lbl grow">${esc(t('type'))}</span><div class="seg" id="i-veg"><button type="button" data-v="1" aria-pressed="${it.veg}"><span class="vmark veg"></span> ${esc(t('veg'))}</button><button type="button" data-v="0" aria-pressed="${!it.veg}"><span class="vmark nonveg"></span> ${esc(t('nonVeg'))}</button></div></div>
+      <label class="switch"><input type="checkbox" id="i-half" ${it.halfPrice ? 'checked' : ''}><span class="track"></span><span class="lbl">${esc(t('hasHalf'))}</span></label>
+      <div class="grid2"><label class="field" id="i-hp-w" ${it.halfPrice ? '' : 'hidden'}><span>${esc(t('halfPrice'))} (₹)</span><input class="input money" id="i-hp" inputmode="decimal" value="${Money.input(it.halfPrice)}"></label>
+      <label class="field"><span><span id="i-fp-l">${esc(it.halfPrice ? t('fullPrice') : t('price'))}</span> (₹)</span><input class="input money" id="i-fp" inputmode="decimal" value="${Money.input(it.price)}"></label></div>
+      <label class="switch"><input type="checkbox" id="i-av" ${it.available ? 'checked' : ''}><span class="track"></span><span class="lbl">${esc(t('available'))}</span></label></div>`,
+    actions: [...(isNew ? [] : [{ label: ic('trash', 'sm') + esc(t('delete')), cls: 'danger', fn: () => { confirmBox(t('delItemQ', { n: nameOf(it) }), { ok: t('delete'), danger: true }).then(ok => ok && commit([['items', 'del', it.id]]).then(render)); } }]), { label: esc(t('cancel')) }, {
+      label: esc(t('save')), cls: 'primary', fn: bg => {
+        it.name_en = $('#i-en', bg).value.trim(); it.name_bn = $('#i-bn', bg).value.trim();
+        it.catId = $('#i-cat', bg).value; it.available = $('#i-av', bg).checked;
+        it.price = Money.parse($('#i-fp', bg).value); it.halfPrice = $('#i-half', bg).checked ? Money.parse($('#i-hp', bg).value) : 0;
+        if (!it.name_en && !it.name_bn) { toast(t('needName')); return false; }
+        if (!(it.price > 0) || isNaN(it.halfPrice) || it.halfPrice < 0) { toast(t('needPrice')); return false; }
+        commit([['items', 'put', it]]).then(render);
+      }
+    }]
+  });
+  m.addEventListener('click', e => { const b = e.target.closest('#i-veg button'); if (!b) return; it.veg = b.dataset.v === '1'; $$('#i-veg button', m).forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  $('#i-half', m).addEventListener('change', e => { $('#i-hp-w', m).hidden = !e.target.checked; $('#i-fp-l', m).textContent = e.target.checked ? t('fullPrice') : t('price'); });
+};
+
+/* =====================================================================
+   Reports
+   ===================================================================== */
+const RV = { range: 'today', from: dayKey(), to: dayKey() };
+function rangeBounds() {
+  const now = new Date(), s0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  switch (RV.range) {
+    case 'today': return [s0, s0 + 864e5];
+    case 'yesterday': return [s0 - 864e5, s0];
+    case 'week': return [s0 - 6 * 864e5, s0 + 864e5];
+    case 'month': return [new Date(now.getFullYear(), now.getMonth(), 1).getTime(), s0 + 864e5];
+    default: { const a = new Date(RV.from + 'T00:00'), b = new Date(RV.to + 'T00:00'); return [a.getTime(), b.getTime() + 864e5]; }
+  }
+}
+function reportData() {
+  const [a, b] = rangeBounds();
+  const all = S.bills.filter(x => x.at >= a && x.at < b), paid = all.filter(x => x.status === 'paid'), cancelledBills = all.filter(x => x.status === 'cancelled');
+  const sum = k => paid.reduce((s, x) => s + (x[k] || 0), 0);
+  const pm = { cash: 0, upi: 0, card: 0 }; paid.forEach(x => x.payments.forEach(p => pm[p.mode] += p.amount));
+  const items = {}; paid.forEach(x => x.lines.forEach(l => { const k = (l.itemId || l.name_en) + '|' + l.portion; const e = items[k] || (items[k] = { name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, itemId: l.itemId, qty: 0, amount: 0 }); e.qty += l.qty; e.amount += l.qty * l.price; }));
+  const sold = Object.values(items).sort((x, y) => y.qty - x.qty || y.amount - x.amount);
+  const qtyByItem = {}; sold.forEach(s => qtyByItem[s.itemId] = (qtyByItem[s.itemId] || 0) + s.qty);
+  const slow = S.items.map(i => ({ name_en: i.name_en, name_bn: i.name_bn, qty: qtyByItem[i.id] || 0, available: i.available })).sort((x, y) => x.qty - y.qty).slice(0, 8);
+  const cancels = S.cancels.filter(x => x.at >= a && x.at < b).sort((x, y) => y.at - x.at);
+  return { a, b, paid, cancelledBills, total: sum('total'), subtotal: sum('subtotal'), discount: sum('discount'), service: sum('service'), packing: sum('packing'), taxable: sum('taxable'), cgst: sum('cgst'), sgst: sum('sgst'), roundOff: sum('roundOff'), pm, sold, slow, cancels };
+}
+VIEWS.reports = () => {
+  const d = reportData(), single = d.b - d.a <= 864e5;
+  const right = `<button class="btn" data-act="dayClose">${ic('print')}${esc(t('dayClose'))}</button>`;
+  let html = head(t('navReports'), right);
+  html += `<div class="row wrap" style="margin-bottom:14px"><div class="seg" role="group">${['today', 'yesterday', 'week', 'month', 'custom'].map(r => `<button data-act="repRange" data-v="${r}" aria-pressed="${RV.range === r}">${esc(t('r_' + r))}</button>`).join('')}</div>
+    ${RV.range === 'custom' ? `<label class="field"><span class="sr">${esc(t('from'))}</span><input type="date" class="input" id="r-from" value="${RV.from}" style="width:auto"></label><span class="muted">→</span><label class="field"><span class="sr">${esc(t('to'))}</span><input type="date" class="input" id="r-to" value="${RV.to}" style="width:auto"></label>` : ''}</div>`;
+  const last = S.meta.dayCloses.filter(x => x.day === dayKey()).pop();
+  if (RV.range === 'today' && last) html += `<div class="banner info">${ic('check')}<span class="grow">${esc(t('dayClosedAt', { t: fmtTime(last.at) }))}</span></div>`;
+  html += `<div class="stats">
+    <div class="stat hero"><div class="l">${esc(t('netSales'))}</div><div class="v" style="text-align:left">${Money.fmt(d.total)}</div></div>
+    <div class="stat"><div class="l">${esc(t('bills'))}</div><div class="v num">${d.paid.length}</div></div>
+    <div class="stat"><div class="l">${esc(t('avgBill'))}</div><div class="v">${Money.fmt(d.paid.length ? Money.divRound(d.total, d.paid.length) : 0)}</div></div>
+    <div class="stat"><div class="l">${esc(t('discounts'))}</div><div class="v">${Money.fmt(d.discount)}</div></div>
+    <div class="stat"><div class="l">${ic('cash', 'sm')} ${esc(t('pm_cash'))}</div><div class="v">${Money.fmt(d.pm.cash)}</div></div>
+    <div class="stat"><div class="l">${ic('qr', 'sm')} ${esc(t('pm_upi'))}</div><div class="v">${Money.fmt(d.pm.upi)}</div></div>
+    <div class="stat"><div class="l">${ic('card', 'sm')} ${esc(t('pm_card'))}</div><div class="v">${Money.fmt(d.pm.card)}</div></div>
+    <div class="stat"><div class="l">${esc(t('gstCollected'))}</div><div class="v">${Money.fmt(d.cgst + d.sgst)}</div></div></div>`;
+  html += `<div class="card pad"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:1.05rem">${esc(single ? t('salesByHour') : t('salesByDay'))}</h2><span class="hint">${fmtDate(d.a)}${single ? '' : ' → ' + fmtDate(d.b - 1)}</span></div>${salesChart(d, single)}</div>`;
+  const maxQ = Math.max(1, ...d.sold.slice(0, 10).map(s => s.qty));
+  html += `<div class="grid2" style="margin-top:16px;align-items:start">
+    <div class="card pad"><h2 style="font-size:1.05rem;margin-bottom:6px">${esc(t('topItems'))}</h2>${d.sold.length ? d.sold.slice(0, 10).map((s, i) => `<div class="rank"><span class="n">${i + 1}</span><span>${esc(nameOf(s))}${s.portion === 'half' ? ' (' + esc(t('half')) + ')' : ''}</span><span class="num" style="font-weight:700">${s.qty}</span><span></span><span class="bar-wrap"><div class="bar-h" style="width:${Math.round(s.qty / maxQ * 100)}%"></div></span><span class="num hint">${Money.fmt(s.amount)}</span></div>`).join('') : `<p class="muted">${esc(t('noSales'))}</p>`}</div>
+    <div class="card pad"><h2 style="font-size:1.05rem;margin-bottom:6px">${esc(t('slowItems'))}</h2>${d.slow.length ? d.slow.map((s, i) => `<div class="rank"><span class="n">${i + 1}</span><span>${esc(nameOf(s))}${s.available ? '' : ` <span class="chip plain">${esc(t('soldOut'))}</span>`}</span><span class="num" style="font-weight:700">${s.qty}</span></div>`).join('') : `<p class="muted">${esc(t('menuEmpty'))}</p>`}</div></div>`;
+  html += `<div class="section-title">${esc(t('cancellations'))} (${d.cancels.length})</div><div class="card">${d.cancels.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${esc(t('time'))}</th><th>${esc(t('what'))}</th><th>${esc(t('details'))}</th><th class="r">${esc(t('amount'))}</th><th>${esc(t('reason'))}</th></tr></thead><tbody>
+      ${d.cancels.map(c => `<tr><td class="num">${fmtDT(c.at)}</td><td><span class="chip ${c.kind === 'bill' ? 'bad' : 'warn'}">${esc(t('ck_' + c.kind))}</span></td><td>${esc(c.billCode ? c.billCode + ' · ' : '')}${esc(c.label)}<div class="hint">${esc(c.items.map(x => x.qty + '× ' + nameOf(x)).join(', '))}</div></td><td class="r num">${Money.fmt(c.amount)}</td><td>${esc(c.reason)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${esc(t('noCancels'))}</div>`}</div>`;
+  html += `<div class="section-title">${esc(t('export'))}</div><div class="row wrap"><button class="btn" data-act="exportCSV">${ic('file')}CSV</button><button class="btn" data-act="exportXLSX">${ic('download')}Excel (.xlsx)</button><span class="hint">${esc(t('exportHint'))}</span></div>`;
+  view().innerHTML = html;
+  ['r-from', 'r-to'].forEach(id => $('#' + id) && $('#' + id).addEventListener('change', e => { RV[id === 'r-from' ? 'from' : 'to'] = e.target.value; if (RV.to < RV.from) RV.to = RV.from; render(); }));
+};
+ACT.repRange = el => { RV.range = el.dataset.v; render(); };
+function salesChart(d, single) {
+  let buckets = [];
+  if (single) { const hrs = Array(24).fill(0); d.paid.forEach(b => hrs[new Date(b.at).getHours()] += b.total); let lo = 8, hi = 22; hrs.forEach((v, h) => { if (v) { lo = Math.min(lo, h); hi = Math.max(hi, h); } }); for (let h = lo; h <= hi; h++) buckets.push({ l: (h % 12 || 12) + (h < 12 ? 'a' : 'p'), v: hrs[h], full: `${h}:00` }); }
+  else { const map = {}; d.paid.forEach(b => { const k = dayKey(b.at); map[k] = (map[k] || 0) + b.total; }); for (let ts = d.a; ts < d.b; ts += 864e5) { const k = dayKey(ts), dt = new Date(ts); buckets.push({ l: `${dt.getDate()}/${dt.getMonth() + 1}`, v: map[k] || 0, full: fmtDate(ts) }); } if (buckets.length > 62) buckets = buckets.slice(-62); }
+  const W = 720, H = 220, pl = 54, pb = 26, pt = 10, max = Math.max(100, ...buckets.map(b => b.v)), n = buckets.length, bw = (W - pl - 8) / n;
+  const nice = (() => { const r = max / 100; const p = Math.pow(10, Math.floor(Math.log10(r))); const s = [1, 2, 2.5, 5, 10].find(x => x * p * 4 >= r) * p; return s * 100; })();
+  let g = ''; for (let v = 0; v <= max + 1; v += nice) { const y = H - pb - (v / (nice * Math.ceil(max / nice))) * (H - pb - pt); g += `<line class="grid" x1="${pl}" x2="${W}" y1="${y}" y2="${y}"/><text x="${pl - 6}" y="${y + 4}" text-anchor="end">₹${Money.group(Math.round(v / 100))}</text>`; }
+  const top = nice * Math.ceil(max / nice), step = Math.ceil(n / 14);
+  const bars = buckets.map((b, i) => { const h = (b.v / top) * (H - pb - pt), x = pl + i * bw + bw * .15; return `<rect class="bar" x="${x.toFixed(1)}" y="${(H - pb - h).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${Math.max(h, b.v ? 1 : 0).toFixed(1)}" rx="3"><title>${b.full}: ${Money.fmt(b.v)}</title></rect>${i % step === 0 ? `<text x="${(x + bw * .35).toFixed(1)}" y="${H - 8}" text-anchor="middle">${b.l}</text>` : ''}`; }).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('salesChart'))}">${g}${bars}</svg>`;
+}
+function dayCloseHTML(d, w = S.settings.paper, l = S.settings.printLang) {
+  const T = k => tr(k, l), st = S.settings;
+  const codes = d.paid.map(b => b.code);
+  const row = (k, v) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`;
+  const cancelItems = d.cancels.filter(c => c.kind !== 'bill');
+  return `<div class="rcpt w${w} ${l === 'bn' ? 'bn' : ''}"><h3>${esc(st.name)}</h3><span class="tag">${esc(T('dayCloseTag'))}</span>
+    <div class="c small">${fmtDate(d.a)}${d.b - d.a > 864e5 ? ' → ' + fmtDate(d.b - 1) : ''}<br>${esc(T('printedAt'))} ${fmtDT(Date.now())}</div><div class="hr"></div>
+    <table class="sum">${row(T('bills'), d.paid.length)}${codes.length ? row(T('billRange'), codes[0] + ' – ' + codes[codes.length - 1]) : ''}</table><div class="hr"></div>
+    <table class="sum">${row(T('subtotal'), Money.fmt(d.subtotal))}${row(T('discounts'), '−' + Money.fmt(d.discount))}${d.service ? row(T('serviceCharge'), Money.fmt(d.service)) : ''}${d.packing ? row(T('packing'), Money.fmt(d.packing)) : ''}
+      ${row(T('taxable'), Money.fmt(d.taxable))}${row('CGST', Money.fmt(d.cgst))}${row('SGST', Money.fmt(d.sgst))}${row(T('roundOff'), Money.fmt(d.roundOff))}</table>
+    <div class="hr2"></div><table class="sum grand">${row(T('netSales'), Money.fmt(d.total))}</table><div class="hr"></div>
+    <b>${esc(T('byPayment'))}</b><table class="sum">${row(T('pm_cash'), Money.fmt(d.pm.cash))}${row(T('pm_upi'), Money.fmt(d.pm.upi))}${row(T('pm_card'), Money.fmt(d.pm.card))}</table><div class="hr"></div>
+    <table class="sum">${row(T('cancelledBills'), d.cancelledBills.length + ' · ' + Money.fmt(d.cancelledBills.reduce((s, b) => s + b.total, 0)))}${row(T('cancelledItems'), cancelItems.reduce((s, c) => s + c.items.reduce((a, x) => a + x.qty, 0), 0) + ' · ' + Money.fmt(cancelItems.reduce((s, c) => s + c.amount, 0)))}</table>
+    <div class="hr"></div><div class="small">${esc(T('signature'))}: ____________</div><div class="c small" style="margin-top:2mm">&nbsp;</div></div>`;
+}
+ACT.dayClose = async () => {
+  const d = reportData();
+  if (RV.range === 'today') { S.meta.dayCloses.push({ day: dayKey(), at: Date.now() }); S.meta.dayCloses = S.meta.dayCloses.slice(-60); await saveMeta(); }
+  printHTML(dayCloseHTML(d), S.settings.paper, S.settings.printLang); render();
+};
+
+/* ---------- CSV / XLSX export ---------- */
+function billRows(bills) {
+  const hd = ['Bill No', 'Date', 'Time', 'Type', 'Table / Order', 'Customer', 'Items', 'Subtotal', 'Discount', 'Service', 'Packing', 'Taxable', 'CGST', 'SGST', 'Round off', 'Total', 'Cash', 'UPI', 'Card', 'KOTs', 'Status', 'Cancel reason'];
+  const n = p => +Money.plain(p);
+  return [hd, ...bills.map(b => { const pm = { cash: 0, upi: 0, card: 0 }; b.payments.forEach(p => pm[p.mode] += p.amount);
+    return [b.code, fmtDate(b.at), fmtTime(b.at), b.type, b.label, [b.customer?.name, b.customer?.phone].filter(Boolean).join(' '), b.lines.map(l => `${l.qty}x ${l.name_en || l.name_bn}${l.portion === 'half' ? ' (Half)' : ''}`).join('; '),
+      n(b.subtotal), n(b.discount), n(b.service), n(b.packing), n(b.taxable), n(b.cgst), n(b.sgst), n(b.roundOff), n(b.total), n(pm.cash), n(pm.upi), n(pm.card), (b.kotNos || []).join(' '), b.status, b.cancelReason || '']; })];
+}
+function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+ACT.exportCSV = () => {
+  const d = reportData(), all = S.bills.filter(x => x.at >= d.a && x.at < d.b);
+  const csv = billRows(all).map(r => r.map(v => { v = String(v ?? ''); return /[",\n;]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(',')).join('\r\n');
+  download(`bills-${dayKey(d.a)}-to-${dayKey(d.b - 1)}.csv`, new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }));
+};
+ACT.exportXLSX = () => {
+  const d = reportData(), all = S.bills.filter(x => x.at >= d.a && x.at < d.b);
+  const items = [['Item', 'Item (Bengali)', 'Portion', 'Qty', 'Amount (before discount)'], ...d.sold.map(s => [s.name_en, s.name_bn || '', s.portion, s.qty, +Money.plain(s.amount)])];
+  const cn = [['Date', 'Time', 'Kind', 'Bill / Order', 'Items', 'Amount', 'Reason'], ...d.cancels.map(c => [fmtDate(c.at), fmtTime(c.at), c.kind, (c.billCode ? c.billCode + ' ' : '') + c.label, c.items.map(x => `${x.qty}x ${x.name_en || x.name_bn}`).join('; '), +Money.plain(c.amount), c.reason])];
+  const sm = [['Report', `${fmtDate(d.a)} to ${fmtDate(d.b - 1)}`], ['Bills', d.paid.length], ['Net sales', +Money.plain(d.total)], ['Discounts', +Money.plain(d.discount)], ['Taxable', +Money.plain(d.taxable)], ['CGST', +Money.plain(d.cgst)], ['SGST', +Money.plain(d.sgst)], ['Cash', +Money.plain(d.pm.cash)], ['UPI', +Money.plain(d.pm.upi)], ['Card', +Money.plain(d.pm.card)], ['Cancelled bills', d.cancelledBills.length]];
+  download(`sales-${dayKey(d.a)}-to-${dayKey(d.b - 1)}.xlsx`, xlsxBlob([{ name: 'Summary', rows: sm }, { name: 'Bills', rows: billRows(all) }, { name: 'Item sales', rows: items }, { name: 'Cancellations', rows: cn }]));
+};
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zipStore(files) { // minimal ZIP writer (no compression)
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+    parts.push(h.buffer, name, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(c.buffer, name); off += 30 + name.length + data.length;
+  }
+  const csize = central.reduce((s, b) => s + (b.byteLength ?? b.length), 0);
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e.buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function xlsxBlob(sheets) {
+  const x = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const sheetXML = rows => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => { const ref = col(ci) + (ri + 1); return typeof v === 'number' && isFinite(v) ? `<c r="${ref}"${ri === 0 ? ' s="1"' : ''}><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"${ri === 0 ? ' s="1"' : ''}><is><t xml:space="preserve">${x(v ?? '')}</t></is></c>`; }).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const files = [
+    { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${x(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>` },
+    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: sheetXML(s.rows) }))
+  ];
+  return zipStore(files);
+}
+
+/* =====================================================================
+   Settings, setup, more
+   ===================================================================== */
+function fld(label, input, hint = '') { return `<label class="field"><span>${esc(label)}</span>${input}${hint ? `<small class="hint">${esc(hint)}</small>` : ''}</label>`; }
+function sw(path, label, hint = '') { return `<label class="switch"><input type="checkbox" data-set="${path}" data-kind="bool" ${getPath(path) ? 'checked' : ''}><span class="track"></span><span><span class="lbl" style="color:var(--ink)">${esc(label)}</span>${hint ? `<br><small class="hint">${esc(hint)}</small>` : ''}</span></label>`; }
+function getPath(p) { return p.split('.').reduce((o, k) => o?.[k], S.settings); }
+function setPath(p, v) { const ks = p.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k], S.settings)[last] = v; }
+function seg(path, opts) { const v = getPath(path); return `<div class="seg" role="group">${opts.map(([val, lbl]) => `<button type="button" data-act="setSeg" data-path="${path}" data-v="${val}" aria-pressed="${String(v) === String(val)}">${esc(lbl)}</button>`).join('')}</div>`; }
+function restaurantFields() {
+  const st = S.settings;
+  return `<div class="logo-pick"><span class="prev">${st.logo ? `<img src="${st.logo}" alt="">` : ic('cup', 'lg')}</span>
+      <div class="row wrap" style="gap:8px"><label class="btn">${ic('upload', 'sm')}${esc(t('uploadLogo'))}<input type="file" accept="image/*" id="logo-in" hidden></label>${st.logo ? `<button class="btn ghost" data-act="removeLogo">${esc(t('remove'))}</button>` : ''}</div></div>
+    ${fld(t('restName'), `<input class="input" data-set="name" value="${esc(st.name)}" autocomplete="organization">`)}
+    ${fld(t('address'), `<textarea class="input" data-set="address" rows="2">${esc(st.address)}</textarea>`)}
+    ${fld(t('phone'), `<input class="input" data-set="phone" type="tel" inputmode="tel" value="${esc(st.phone)}">`)}`;
+}
+function taxFields() {
+  const st = S.settings;
+  return `<div class="grid2">${fld('GSTIN (' + t('optional') + ')', `<input class="input" data-set="gstin" data-kind="upper" maxlength="15" value="${esc(st.gstin)}" placeholder="19ABCDE1234F1Z5">`, t('gstinHint'))}
+    ${fld(t('gstRate') + ' (%)', `<input class="input money" data-set="gstBp" data-kind="bp" inputmode="decimal" value="${Money.bp(st.gstBp)}">`, t('gstRateHint'))}</div>
+    ${sw('inclusive', t('pricesIncl'), t('pricesInclHint'))}
+    ${fld(t('fssai') + ' (' + t('optional') + ')', `<input class="input" data-set="fssai" inputmode="numeric" maxlength="14" value="${esc(st.fssai)}">`)}
+    ${fld(t('upiId') + ' (' + t('optional') + ')', `<input class="input" data-set="upi" value="${esc(st.upi)}" placeholder="name@okbank" autocapitalize="off">`, t('upiHint'))}`;
+}
+function serviceFields() {
+  return `<div class="set-body">${sw('services.dine', t('dineIn'))}${sw('services.take', t('takeaway'))}${sw('services.delivery', t('delivery'))}</div>`;
+}
+function tableFields() {
+  const st = S.settings;
+  return `<div class="row wrap"><span class="lbl grow">${esc(t('tableCount'))}</span><div class="qty"><button type="button" data-act="tableCount" data-d="-1" aria-label="${esc(t('less'))}">${ic('minus')}</button><output>${st.tables.length}</output><button type="button" data-act="tableCount" data-d="1" aria-label="${esc(t('more'))}">${ic('plus')}</button></div></div>
+    <div class="tname-grid">${st.tables.map(tb => `<input class="input" data-tname="${tb.id}" value="${esc(tb.name)}" aria-label="${esc(t('tableName'))}" maxlength="14">`).join('')}</div>
+    <small class="hint">${esc(t('tableNameHint'))}</small>`;
+}
+function bindSettings(root) {
+  $$('[data-set]', root).forEach(inp => inp.addEventListener('change', async e => {
+    const el = e.target, k = el.dataset.kind; let v;
+    if (k === 'bool') v = el.checked;
+    else if (k === 'bp') { v = Money.parse(el.value); if (isNaN(v) || v < 0 || v > 5000) { toast(t('badPercent')); el.value = Money.bp(getPath(el.dataset.set)); return; } }
+    else if (k === 'money') { v = Money.parse(el.value); if (isNaN(v) || v < 0) { toast(t('needPrice')); return; } }
+    else if (k === 'upper') { v = el.value.trim().toUpperCase(); el.value = v; if (v && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(v)) toast(t('gstinCheck')); }
+    else v = el.value.trim();
+    setPath(el.dataset.set, v); await saveSettings(); renderShell(document.body.dataset.route); toast(t('saved'));
+  }));
+  $$('[data-tname]', root).forEach(inp => inp.addEventListener('change', async e => {
+    const tb = tableById(e.target.dataset.tname), v = e.target.value.trim();
+    if (!v) { e.target.value = tb.name; return; }
+    tb.name = v; await saveSettings(); toast(t('saved'));
+  }));
+  const li = $('#logo-in', root);
+  if (li) li.addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { S.settings.logo = await resizeImage(f, 256); await saveSettings(); render(); toast(t('saved')); } catch (err) { toast(t('logoFail')); }
+  });
+}
+function resizeImage(file, max) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); res(c.toDataURL('image/png')); };
+    img.onerror = rej; img.src = url;
+  });
+}
+ACT.removeLogo = async () => { S.settings.logo = ''; await saveSettings(); render(); };
+ACT.setSeg = async el => {
+  const p = el.dataset.path; let v = el.dataset.v; if (p === 'paper') v = +v;
+  setPath(p, v); await saveSettings();
+  if (p === 'uiLang') applyLang(); if (p === 'theme') applyTheme();
+  render();
+};
+ACT.tableCount = async el => {
+  const tbs = S.settings.tables;
+  if (+el.dataset.d > 0) { if (tbs.length >= 60) return; let n = tbs.length + 1; while (tbs.some(x => x.name === 'T' + n)) n++; tbs.push({ id: uid(), name: 'T' + n }); }
+  else { const last = tbs[tbs.length - 1]; if (!last) return; if (orderForTable(last.id)) { toast(t('tableBusy', { n: last.name })); return; } tbs.pop(); }
+  await saveSettings(); render();
+};
+VIEWS.settings = () => {
+  const st = S.settings;
+  const sec = (icn, title, body) => `<section class="card pad set-sec"><h2>${ic(icn)}${esc(title)}</h2><div class="set-body">${body}</div></section>`;
+  let html = head(t('navSettings'), '', matchMedia('(min-width:900px)').matches ? '' : '#more');
+  html += `<div style="max-width:860px">`;
+  html += sec('cup', t('restaurant'), restaurantFields());
+  html += sec('receipt', t('taxPay'), taxFields() + sw('qrOnPaid', t('qrOnPaid'), t('qrOnPaidHint')));
+  html += sec('tables', t('servicesTables'), serviceFields() + `<div class="grid2">${fld(t('packingDefault') + ' (₹)', `<input class="input money" data-set="packing" data-kind="money" inputmode="decimal" value="${Money.input(st.packing)}">`)}${fld(t('serviceRate') + ' (%)', `<input class="input money" data-set="serviceBp" data-kind="bp" inputmode="decimal" value="${Money.bp(st.serviceBp)}">`, t('serviceRateHint'))}</div>` + tableFields());
+  html += sec('print', t('printing'), `<div class="row wrap"><span class="lbl grow">${esc(t('paper'))}</span>${seg('paper', [[58, '58 mm'], [80, '80 mm']])}</div>
+    <div class="row wrap"><span class="lbl grow">${esc(t('printLang'))}</span>${seg('printLang', [['en', 'English'], ['bn', 'বাংলা']])}</div>
+    ${sw('autoKOT', t('autoKOT'), t('autoKOTHint'))}
+    ${fld(t('footer'), `<input class="input" data-set="footer" value="${esc(st.footer)}" maxlength="80">`)}
+    ${fld(t('billPrefix'), `<input class="input" data-set="billPrefix" value="${esc(st.billPrefix)}" maxlength="6" style="max-width:140px">`, t('billPrefixHint', { n: (st.billPrefix || 'B-') + pad(S.counters.bill + 1, 4) }))}
+    <div class="row wrap"><button class="btn" data-act="testPrint">${ic('print')}${esc(t('testPrint'))}</button></div>
+    <p class="hint">${esc(t('printHelp'))}</p>`);
+  html += sec('globe', t('appearance'), `<div class="row wrap"><span class="lbl grow">${esc(t('language'))}</span>${seg('uiLang', [['en', 'English'], ['bn', 'বাংলা']])}</div>
+    <div class="row wrap"><span class="lbl grow">${esc(t('theme'))}</span>${seg('theme', [['system', t('thSystem')], ['light', t('thLight')], ['dark', t('thDark')]])}</div>`);
+  html += sec('phone-dl', t('appInstall'), `<p class="muted">${esc(isStandalone() ? t('installedNow') : t('installWhy'))}</p>${isStandalone() ? '' : `<div><button class="btn primary" data-act="install">${ic('phone-dl')}${esc(t('installApp'))}</button></div>`}`);
+  html += sec('shield', t('dataSafety'), `<p class="muted">${esc(t('dataWhere'))}</p>
+    <div class="row wrap"><span class="chip ${S.meta.lastBackup ? 'plain' : 'warn'}">${esc(t('lastBackup'))}: ${S.meta.lastBackup ? fmtDT(S.meta.lastBackup) : esc(t('never'))}</span><span class="chip ${S.meta.persisted ? 'ready' : 'warn'}">${ic(S.meta.persisted ? 'lock' : 'info', 'sm')}${esc(S.meta.persisted ? t('persistOn') : t('persistOff'))}</span></div>
+    <div class="row wrap"><button class="btn primary" data-act="backup">${ic('download')}${esc(t('backupNow'))}</button><label class="btn">${ic('upload')}${esc(t('restore'))}<input type="file" accept=".json,application/json" id="restore-in" hidden></label></div>
+    ${S.meta.sample ? `<div class="banner info" style="margin:6px 0 0">${ic('info')}<span class="grow">${esc(t('sampleOn'))}</span><button class="btn" data-act="clearSample">${esc(t('clearSample'))}</button></div>` : ''}
+    <div><button class="btn danger" data-act="eraseAll">${ic('trash')}${esc(t('eraseAll'))}</button></div>`);
+  html += `<p class="hint" style="text-align:center;margin:20px 0">Chulha POS · v1.0 · ${esc(t('offlineNote'))}</p></div>`;
+  view().innerHTML = html;
+  bindSettings(view());
+  $('#restore-in').addEventListener('change', e => e.target.files[0] && restoreFrom(e.target.files[0]));
+};
+ACT.testPrint = () => {
+  const st = S.settings, now = Date.now();
+  const lines = S.items.slice(0, 3).map(i => ({ itemId: i.id, name_en: i.name_en, name_bn: i.name_bn, portion: 'full', price: i.price, qty: 1 }));
+  if (!lines.length) lines.push({ name_en: 'Masala Chai', name_bn: 'মশলা চা', portion: 'full', price: 2000, qty: 2 });
+  const c = calcBill({ lines, gstOn: !!st.gstin, gstBp: st.gstBp, inclusive: st.inclusive });
+  printBill(Object.assign({ code: 'TEST', at: now, label: 'Table T1', labelBn: 'টেবিল T1', type: 'dine', lines, kotNos: [1], snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer }, payments: [{ mode: 'cash', amount: c.total }], status: 'paid', inclusive: st.inclusive && !!st.gstin }, c));
+};
+
+/* ---------- Setup (first run) ---------- */
+VIEWS.setup = () => {
+  const st = S.settings;
+  let html = `<div class="setup"><div class="setup-hero"><svg class="i" style="width:56px;height:56px;color:var(--brand-ink);flex:none"><use href="#i-kulhad"/></svg><div><h1>${esc(t('welcome'))}</h1><p>${esc(t('welcomeSub'))}</p></div></div>
+    <div class="row wrap" style="justify-content:space-between;margin-bottom:14px"><span class="lbl">${esc(t('language'))}</span>${seg('uiLang', [['en', 'English'], ['bn', 'বাংলা']])}</div>
+    ${S.meta.sample ? `<div class="banner info">${ic('info')}<span class="grow">${esc(t('setupSample'))}</span></div>` : ''}
+    <section class="card pad set-sec"><h2>${ic('cup')}${esc(t('restaurant'))}</h2><div class="set-body">${restaurantFields()}</div></section>
+    <section class="card pad set-sec"><h2>${ic('receipt')}${esc(t('taxPay'))}</h2><div class="set-body">${taxFields()}</div></section>
+    <section class="card pad set-sec"><h2>${ic('tables')}${esc(t('servicesTables'))}</h2><div class="set-body">${serviceFields()}${tableFields()}${fld(t('footer'), `<input class="input" data-set="footer" value="${esc(st.footer)}" maxlength="80">`)}</div></section>
+    ${isStandalone() ? '' : `<section class="card pad set-sec"><h2>${ic('phone-dl')}${esc(t('appInstall'))}</h2><div class="set-body"><p class="muted">${esc(t('installWhy'))}</p><div><button class="btn" data-act="install">${ic('phone-dl')}${esc(t('installApp'))}</button></div></div></section>`}
+    <button class="btn primary big block" data-act="finishSetup" style="margin:8px 0 30px">${esc(t('startBilling'))}${ic('chev')}</button></div>`;
+  view().innerHTML = html;
+  bindSettings(view());
+};
+ACT.finishSetup = async () => {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  await sleep(50);
+  if (!S.settings.name.trim()) { toast(t('needRestName')); $('[data-set="name"]')?.focus(); return; }
+  S.settings.setupDone = true; await saveSettings(); askPersist(); go('tables');
+};
+
+/* ---------- More (phone) ---------- */
+VIEWS.more = () => {
+  const pk = pendingKOTs();
+  const li = (href, icn, label, extra = '', act = '') => `<${act ? 'button' : 'a'} class="li" ${act ? `data-act="${act}"` : `href="${href}"`}>${ic(icn)}<span class="main"><b>${esc(label)}</b>${extra}</span>${ic('chev', 'sm')}</${act ? 'button' : 'a'}>`;
+  view().innerHTML = head(t('navMore')) + `<div class="card list">
+    ${li('#kitchen', 'chef', t('kitchen'), pk ? `<small>${esc(t('pendingN', { n: pk }))}</small>` : '')}
+    ${li('#reports', 'chart', t('navReports'), `<small>${esc(t('reportsSub'))}</small>`)}
+    ${li('#settings', 'gear', t('navSettings'), `<small>${esc(t('settingsSub'))}</small>`)}
+  </div><div class="card list" style="margin-top:14px">
+    ${li('', 'download', t('backupNow'), `<small>${esc(t('lastBackup'))}: ${S.meta.lastBackup ? fmtDate(S.meta.lastBackup) : esc(t('never'))}</small>`, 'backup')}
+    ${isStandalone() ? '' : li('', 'phone-dl', t('installApp'), `<small>${esc(t('installShort'))}</small>`, 'install')}
+    ${li('', 'globe', lang() === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন', '', 'toggleLang')}
+    ${li('', document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon', t('switchTheme'), '', 'toggleTheme')}
+  </div>`;
+};
+
+/* ---------- Install ---------- */
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; toast(t('installedNow')); });
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+ACT.install = async () => {
+  if (isStandalone()) return toast(t('installedNow'));
+  if (deferredPrompt) { deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) { } deferredPrompt = null; return; }
+  const steps = isIOS() ? ['iosStep1', 'iosStep2', 'iosStep3'] : ['andStep1', 'andStep2', 'andStep3'];
+  openModal({ title: t('installApp'), body: `<ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px">${steps.map(s => `<li>${esc(t(s))}</li>`).join('')}</ol>${isIOS() ? `<p class="hint" style="margin-top:12px">${ic('share', 'sm')} ${esc(t('iosNote'))}</p>` : ''}`, actions: [{ label: esc(t('ok')), cls: 'primary' }] });
+};
+
+/* ---------- Backup / restore / clear ---------- */
+ACT.backup = async () => {
+  const data = { app: 'chulha-pos', version: 1, exportedAt: new Date().toISOString(), settings: S.settings, counters: S.counters, meta: Object.assign({}, S.meta, { lastBackup: Date.now() }) };
+  for (const s of STORES) data[s] = S[s];
+  download(`chulha-backup-${dayKey()}-${pad(new Date().getHours())}${pad(new Date().getMinutes())}.json`, new Blob([JSON.stringify(data)], { type: 'application/json' }));
+  S.meta.lastBackup = Date.now(); S.meta.snooze = null; await saveMeta();
+  toast(t('backupDone')); render();
+};
+async function restoreFrom(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { toast(t('badBackup')); return; }
+  if (!data || data.app !== 'chulha-pos' || !data.settings) { toast(t('badBackup')); return; }
+  if (!(await confirmBox(t('restoreQ', { d: data.exportedAt ? fmtDT(Date.parse(data.exportedAt)) : '?' }), { ok: t('restore'), danger: true }))) return;
+  const ops = [['kv', 'clear'], ...STORES.map(s => [s, 'clear'])];
+  ops.push(['kv', 'put', { k: 'settings', v: data.settings }], ['kv', 'put', { k: 'counters', v: data.counters || {} }], ['kv', 'put', { k: 'meta', v: Object.assign({}, data.meta || {}, { lastBackup: Date.now() }) }]);
+  for (const s of STORES) for (const r of (data[s] || [])) ops.push([s, 'put', r]);
+  await DB.run(ops); await loadAll(); applyTheme(); applyLang();
+  if (bc) bc.postMessage('changed');
+  toast(t('restored')); go('tables');
+}
+ACT.clearSample = async () => {
+  if (!(await confirmBox(t('clearSampleQ'), { ok: t('clearSample'), danger: true }))) return;
+  const ops = [];
+  S.items.filter(i => i.sample).forEach(i => ops.push(['items', 'del', i.id]));
+  S.categories.filter(c => c.sample).forEach(c => ops.push(['categories', 'del', c.id]));
+  ['orders', 'kots', 'bills', 'cancels'].forEach(s => ops.push([s, 'clear']));
+  S.counters = { bill: 0, kot: 0, kotDay: '', token: 0, tokenDay: '' }; S.meta.sample = false; S.meta.dayCloses = [];
+  ops.push(kvOp('counters'), kvOp('meta'));
+  await commit(ops); toast(t('sampleCleared')); render();
+};
+ACT.eraseAll = async () => {
+  if (!(await confirmBox(t('eraseQ'), { ok: t('eraseAll'), danger: true }))) return;
+  if (!(await confirmBox(t('eraseQ2'), { ok: t('eraseYes'), danger: true }))) return;
+  await DB.run([['kv', 'clear'], ...STORES.map(s => [s, 'clear'])]);
+  if (bc) bc.postMessage('changed');
+  location.hash = ''; location.reload();
+};
+
+/* ---------- Theme & language ---------- */
+function applyTheme() {
+  const th = S.settings.theme, dark = th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { applyTheme(); renderShell(document.body.dataset.route); });
+function applyLang() { document.documentElement.lang = lang(); }
+ACT.toggleTheme = async () => { S.settings.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(); await saveSettings(); OV.keep = true; render(); };
+ACT.toggleLang = async () => { S.settings.uiLang = lang() === 'bn' ? 'en' : 'bn'; applyLang(); await saveSettings(); OV.keep = true; render(); };
+async function askPersist() {
+  try { if (navigator.storage && navigator.storage.persist) { S.meta.persisted = await navigator.storage.persisted() || await navigator.storage.persist(); await saveMeta(); } } catch (e) { }
+}
+
+/* ---------- Sample data ---------- */
+async function seedSample() {
+  const C = (en, bn, i) => ({ id: uid(), name_en: en, name_bn: bn, sort: i, sample: true });
+  const cats = [C('Tea & Coffee', 'চা ও কফি', 0), C('Snacks', 'স্ন্যাকস', 1), C('Main Course', 'মেইন কোর্স', 2), C('Sweets', 'মিষ্টি', 3)];
+  const I = (c, en, bn, price, veg, half = 0, cnt = 0) => ({ id: uid(), catId: cats[c].id, name_en: en, name_bn: bn, price: price * 100, halfPrice: half * 100, veg, available: true, orderCount: cnt, sample: true });
+  const items = [
+    I(0, 'Masala Chai', 'মশলা চা', 20, true, 0, 48), I(0, 'Lemon Tea', 'লেবু চা', 15, true, 0, 30), I(0, 'Filter Coffee', 'ফিল্টার কফি', 40, true, 0, 12), I(0, 'Cold Coffee', 'কোল্ড কফি', 70, true, 0, 9),
+    I(1, 'Singara', 'সিঙাড়া', 10, true, 0, 40), I(1, 'Veg Chop', 'ভেজিটেবল চপ', 15, true, 0, 22), I(1, 'Fish Fry', 'ফিশ ফ্রাই', 60, false, 0, 14), I(1, 'Egg Roll', 'ডিম রোল', 50, false, 0, 26), I(1, 'Chicken Momo', 'চিকেন মোমো', 100, false, 60, 18),
+    I(2, 'Veg Thali', 'ভেজ থালি', 120, true, 0, 8), I(2, 'Chicken Biryani', 'চিকেন বিরিয়ানি', 220, false, 140, 16), I(2, 'Egg Curry Rice', 'ডিম কারি ভাত', 90, false, 0, 7), I(2, 'Veg Chowmein', 'ভেজ চাউমিন', 80, true, 50, 11),
+    I(3, 'Rosogolla', 'রসগোল্লা', 15, true, 0, 20), I(3, 'Mishti Doi', 'মিষ্টি দই', 30, true, 0, 10)
+  ];
+  Object.assign(S.settings, {
+    name: 'Chai Adda Café', address: '12 Park Street, Kolkata 700016', phone: '98300 12345', gstin: '19AAACC1234D1Z5', gstBp: 500, fssai: '12823999000123', upi: 'chaiadda@okicici',
+    tables: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'Garden 1', 'Garden 2'].map(n => ({ id: uid(), name: n })), footer: 'Thank you, visit again! ধন্যবাদ, আবার আসবেন।'
+  });
+  S.meta.sample = true; S.meta.seeded = true;
+  await commit([kvOp('settings'), kvOp('meta'), ...cats.map(c => ['categories', 'put', c]), ...items.map(i => ['items', 'put', i])]);
+  S.categories.sort((a, b) => a.sort - b.sort);
+}
+
+/* =====================================================================
+   Boot
+   ===================================================================== */
+(async function boot() {
+  try { await DB.open(); await loadAll(); }
+  catch (e) { console.error(e); document.getElementById('view').innerHTML = `<div class="card pad" style="margin:20px">Storage is blocked in this browser (private mode?). Please open in a normal window. / এই ব্রাউজারে স্টোরেজ বন্ধ আছে।</div>`; return; }
+  if (!S.settings.setupDone && !S.meta.seeded && !S.items.length) await seedSample();
+  // tidy: drop served/ready KOTs older than 3 days
+  const old = Date.now() - 3 * 864e5, stale = S.kots.filter(k => k.at < old && k.status !== 'pending');
+  if (stale.length) await commit(stale.map(k => ['kots', 'del', k.id]));
+  applyTheme(); applyLang();
+  render();
+  if (S.settings.setupDone) askPersist();
+  if (bc) bc.onmessage = async () => {
+    const before = pendingKOTs(); await loadAll();
+    const r = document.body.dataset.route;
+    if (['kitchen', 'tables', 'bills', 'reports', 'more', 'new'].includes(r)) render(); else renderShell(r);
+    if (r === 'kitchen' && pendingKOTs() > before) beep();
+  };
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => { const nw = reg.installing; nw && nw.addEventListener('statechange', () => { if (nw.state === 'installed' && navigator.serviceWorker.controller) toast(t('updateReady'), { label: t('reload'), fn: () => location.reload() }); }); });
+    }).catch(e => console.warn('SW', e));
+  }
+})();
+window.__chulha = { S, calcBill, Money, receiptHTML, kotHTML, invoiceHTML, downloadPDF, commit };
+</script>
+</body>
+</html>
