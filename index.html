@@ -674,7 +674,8 @@ const DB = {
 /* ---------- State ---------- */
 const DEFAULT_SETTINGS = () => ({
   setupDone: false, name: '', address: '', phone: '', logo: '', gstin: '', gstBp: 500, inclusive: false,
-  fssai: '', upi: '', qrOnPaid: false,
+  fssai: '', upi: '', qrOnPaid: false, acceptCard: true,
+  bankName: '', bankAcName: '', bankAcNo: '', bankIfsc: '', bankBranch: '', bankOnBill: true,
   services: { dine: true, take: true, delivery: true },
   tables: [], packing: 1000, serviceBp: 500, footer: 'Thank you, visit again!',
   paper: 80, printLang: 'en', autoKOT: true, uiLang: 'en', theme: 'system', billPrefix: 'B-'
@@ -913,7 +914,13 @@ I18N = {
   tableCount: ['Number of tables', 'টেবিলের সংখ্যা'], tableName: ['Table name', 'টেবিলের নাম'], tableNameHint: ['Tap a name to rename it, e.g. T1, Garden 1, AC 2', 'নাম বদলাতে চাপ দিন, যেমন T1, Garden 1, AC 2'],
   badPercent: ['Enter a percentage between 0 and 50', '০ থেকে ৫০-এর মধ্যে শতাংশ দিন'], gstinCheck: ['Saved — but this GSTIN does not look right. Please check it.', 'সেভ হয়েছে — তবে GSTIN ঠিক মনে হচ্ছে না। একবার দেখে নিন।'],
   saved: ['Saved', 'সেভ হয়েছে'], logoFail: ['Could not read that image', 'ছবিটি পড়া গেল না'], tableBusy: ['{n} has an open order', '{n}-এ অর্ডার চলছে'],
-  restaurant: ['Restaurant', 'রেস্টুরেন্ট'], taxPay: ['GST, licence & UPI', 'GST, লাইসেন্স ও UPI'], qrOnPaid: ['Print UPI QR on paid bills too', 'পেমেন্ট হওয়া বিলেও UPI QR প্রিন্ট'],
+  restaurant: ['Restaurant', 'রেস্টুরেন্ট'], taxPay: ['GST, licence & payments', 'GST, লাইসেন্স ও পেমেন্ট'],
+  acceptCard: ['Accept card payments', 'কার্ডে পেমেন্ট নেওয়া হয়'], acceptCardHint: ['Off: the Card button is hidden on the payment screen', 'বন্ধ থাকলে পেমেন্ট স্ক্রিনে কার্ড বোতাম থাকবে না'],
+  bankDetails: ['Bank account for transfers', 'ট্রান্সফারের জন্য ব্যাঙ্ক অ্যাকাউন্ট'], bankAcName: ['Account holder name', 'অ্যাকাউন্টধারীর নাম'], bankName: ['Bank name', 'ব্যাঙ্কের নাম'],
+  bankAcNo: ['Account number', 'অ্যাকাউন্ট নম্বর'], bankAcNoShort: ['A/c no.', 'অ্যাকাউন্ট নং'], bankBranch: ['Branch', 'শাখা'], bankTransfer: ['Bank transfer', 'ব্যাঙ্ক ট্রান্সফার'],
+  bankOnBill: ['Print bank details on bills', 'বিলে ব্যাঙ্কের তথ্য প্রিন্ট'], bankOnBillHint: ['Shown on pre-bills and PDF bills when an account number is filled in', 'অ্যাকাউন্ট নম্বর দেওয়া থাকলে আগাম বিল ও PDF বিলে দেখাবে'],
+  acnoCheck: ['Saved — but an account number is usually 9 to 18 digits. Please check it.', 'সেভ হয়েছে — তবে অ্যাকাউন্ট নম্বর সাধারণত ৯ থেকে ১৮ অঙ্কের হয়। একবার দেখে নিন।'],
+  ifscCheck: ['Saved — but this IFSC does not look right (e.g. SBIN0001234). Please check it.', 'সেভ হয়েছে — তবে IFSC ঠিক মনে হচ্ছে না (যেমন SBIN0001234)। একবার দেখে নিন।'], qrOnPaid: ['Print UPI QR on paid bills too', 'পেমেন্ট হওয়া বিলেও UPI QR প্রিন্ট'],
   qrOnPaidHint: ['The QR always shows on pre-bills and the payment screen', 'আগাম বিল ও পেমেন্ট স্ক্রিনে QR সবসময় থাকে'], servicesTables: ['Services & tables', 'পরিষেবা ও টেবিল'],
   packingDefault: ['Packing charge (takeaway / delivery)', 'প্যাকিং চার্জ (টেকঅ্যাওয়ে / ডেলিভারি)'], serviceRate: ['Service charge rate', 'সার্ভিস চার্জের হার'], serviceRateHint: ['Off by default — switch on per bill', 'সাধারণত বন্ধ — প্রতি বিলে চালু করা যায়'],
   printing: ['Bills & printing', 'বিল ও প্রিন্টিং'], printLang: ['Bill & KOT language', 'বিল ও KOT-এর ভাষা'], autoKOT: ['Print KOT when sending to kitchen', 'রান্নাঘরে পাঠালে KOT প্রিন্ট'],
@@ -1325,6 +1332,8 @@ const CO = { oid: null, mode: 'cash', recv: '', split: { cash: '', upi: '', card
 VIEWS.checkout = id => {
   const o = S.orders.find(x => x.id === id); if (!o || !orderQty(o)) return go('tables');
   if (CO.oid !== id) Object.assign(CO, { oid: id, mode: 'cash', recv: '', split: { cash: '', upi: '', card: '' }, splitRecv: '' });
+  if (CO.mode === 'card' && !S.settings.acceptCard) CO.mode = 'cash';
+  if (!S.settings.acceptCard) CO.split.card = '';
   const a = adjFor(o), un = unsentCount(o), st = S.settings;
   const showPack = o.type !== 'dine' || a.packing > 0;
   let html = head(t('billFor', { n: orderLabel(o) }), '', '#order/' + o.id);
@@ -1349,7 +1358,7 @@ VIEWS.checkout = id => {
     <div class="card pad">
       <div class="due"><span class="lbl">${esc(t('amountDue'))}</span><b id="co-due">${Money.fmt(orderCalc(o).total)}</b></div>
       <div class="lbl" style="margin-bottom:8px">${esc(t('payment'))}</div>
-      <div class="pay-modes" role="group">${['cash', 'upi', 'card', 'split'].map(m => `<button data-act="payMode" data-v="${m}" aria-pressed="${CO.mode === m}">${ic({ cash: 'cash', upi: 'qr', card: 'card', split: 'split' }[m])}<span>${esc(t('pm_' + m))}</span></button>`).join('')}</div>
+      <div class="pay-modes" role="group" style="grid-template-columns:repeat(${payModes().length + 1},1fr)">${[...payModes(), 'split'].map(m => `<button data-act="payMode" data-v="${m}" aria-pressed="${CO.mode === m}">${ic({ cash: 'cash', upi: 'qr', card: 'card', split: 'split' }[m])}<span>${esc(t('pm_' + m))}</span></button>`).join('')}</div>
       <div id="co-pay" style="margin-top:14px;display:flex;flex-direction:column;gap:12px"></div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">
         <button class="btn primary big block" data-act="settle" data-print="1">${ic('print')}${esc(t('settlePrint'))}</button>
@@ -1372,6 +1381,18 @@ VIEWS.checkout = id => {
   $('#co-svc').addEventListener('change', upd);
   renderCalc(o); renderPay(o);
 };
+const payModes = () => S.settings.acceptCard ? ['cash', 'upi', 'card'] : ['cash', 'upi'];
+function bankSnap() {
+  const st = S.settings;
+  return st.bankAcNo ? { name: st.bankName, acName: st.bankAcName, acNo: st.bankAcNo, ifsc: st.bankIfsc, branch: st.bankBranch } : null;
+}
+function bankBlock(b, T, thermal) {
+  const bk = b.snap && b.snap.bank;
+  if (!bk || !S.settings.bankOnBill) return '';
+  const rows = [[T('bankAcName'), bk.acName], [T('bankName'), bk.name], [T('bankAcNoShort'), bk.acNo], ['IFSC', bk.ifsc], [T('bankBranch'), bk.branch]].filter(r => r[1]);
+  if (thermal) return `<div class="hr"></div><div class="c"><b>${esc(T('bankTransfer'))}</b></div><table class="sum small">${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+  return `<div style="margin-top:6px;font-size:.92em"><b>${esc(T('bankTransfer'))}</b><br>${rows.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join('<br>')}</div>`;
+}
 function debounce(fn, ms) { let tm; return (...a) => { clearTimeout(tm); tm = setTimeout(() => fn(...a), ms); }; }
 function calcRows(c, a, l = lang(), T = k => tr(k, l)) {
   const r = [[T('subtotal'), Money.fmt(c.subtotal)]];
@@ -1409,7 +1430,7 @@ function renderPay(o) {
     h += `<div class="calc-row"><span class="l">${esc(t('pm_card'))}</span><span class="v">${Money.fmt(c.total)}</span></div>`;
   } else {
     const parts = ['cash', 'upi', 'card'].map(m => Money.parse(CO.split[m]) || 0), sum = parts.reduce((s, x) => s + x, 0), left = c.total - sum;
-    h += ['cash', 'upi', 'card'].map(m => `<div class="row"><span class="lbl grow">${ic({ cash: 'cash', upi: 'qr', card: 'card' }[m], 'sm')} ${esc(t('pm_' + m))}</span>
+    h += payModes().map(m => `<div class="row"><span class="lbl grow">${ic({ cash: 'cash', upi: 'qr', card: 'card' }[m], 'sm')} ${esc(t('pm_' + m))}</span>
       <input class="input money" data-split="${m}" inputmode="decimal" style="width:140px" placeholder="0" value="${esc(CO.split[m])}"><button class="btn icon" data-act="fillSplit" data-v="${m}" aria-label="${esc(t('fillRest'))}" title="${esc(t('fillRest'))}">${ic('check', 'sm')}</button></div>`).join('');
     h += `<div class="change-box ${left === 0 ? '' : 'short'}"><span>${esc(left === 0 ? t('splitOk') : left > 0 ? t('splitLeft') : t('splitOver'))}</span><b>${Money.fmt(Math.abs(left))}</b></div>`;
     if (parts[0] > 0) {
@@ -1460,7 +1481,7 @@ function billSnapshot(o, pre) {
     orderId: o.id, type: o.type, tableId: o.tableId, token: o.token, label: orderLabel(o, 'en'), labelBn: orderLabel(o, 'bn'), customer: o.customer || {}, openedAt: o.openedAt,
     lines: o.lines.filter(l => l.qty > 0).map(l => ({ itemId: l.itemId, name_en: l.name_en, name_bn: l.name_bn, portion: l.portion, price: l.price, qty: l.qty, veg: l.veg })),
     kotNos: o.kotNos.slice(), discType: a.discType, discVal: a.discVal, serviceBp: a.serviceOn ? a.serviceBp : 0, inclusive: !!(a.gstOn && a.inclusive),
-    snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer },
+    snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer, bank: bankSnap() },
     pre: !!pre, at: Date.now(), payments: [], status: pre ? 'pre' : 'paid'
   }, c);
 }
@@ -1526,6 +1547,7 @@ function receiptHTML(b, { w = S.settings.paper, l = S.settings.printLang } = {})
     ${pays}
     ${b.status === 'cancelled' ? `<div class="hr"></div><span class="tag">${esc(T('cancelledTag'))}</span><div class="c small">${esc(b.cancelReason || '')}</div>` : ''}
     ${showQR ? `<div class="hr"></div><div class="c"><b>${esc(T('scanToPay'))}</b></div><img class="qr" src="${qrDataURL(upiURI(b.total, b.code !== '—' ? b.code : label))}" alt=""><div class="c small">${esc(st.upi)}</div>` : ''}
+    ${b.pre ? bankBlock(b, T, true) : ''}
     ${sn.footer ? `<div class="hr"></div><div class="c">${esc(sn.footer)}</div>` : ''}
     <div class="c small" style="margin-top:2mm">&nbsp;</div>
   </div>`;
@@ -1581,6 +1603,7 @@ function invoiceHTML(b, fmt, l = S.settings.printLang) {
     ${b.inclusive ? `<p class="muted" style="text-align:right">${esc(T('inclNote'))}</p>` : ''}
     <div class="foot"><div>${b.pre ? '' : b.payments.map(p => `${esc(T('paidBy'))} ${esc(payLabel(p.mode, l))}: <b>${Money.fmt(p.amount)}</b>`).join('<br>')}
       ${b.status === 'cancelled' ? `<p style="color:#B42318;font-weight:800;margin-top:6px">${esc(T('cancelledTag'))} — ${esc(b.cancelReason || '')}</p>` : ''}
+      ${bankBlock(b, T, false)}
       ${sn.footer ? `<p style="margin-top:10px">${esc(sn.footer)}</p>` : ''}</div>
       ${showQR ? `<div style="text-align:center"><img class="qr" src="${qrDataURL(upiURI(b.total, b.code))}" alt=""><div class="muted" style="font-size:.85em">${esc(T('scanToPay'))}</div></div>` : ''}</div>
   </div>`;
@@ -1938,7 +1961,15 @@ function taxFields() {
     ${fld(t('gstRate') + ' (%)', `<input class="input money" data-set="gstBp" data-kind="bp" inputmode="decimal" value="${Money.bp(st.gstBp)}">`, t('gstRateHint'))}</div>
     ${sw('inclusive', t('pricesIncl'), t('pricesInclHint'))}
     ${fld(t('fssai') + ' (' + t('optional') + ')', `<input class="input" data-set="fssai" inputmode="numeric" maxlength="14" value="${esc(st.fssai)}">`)}
-    ${fld(t('upiId') + ' (' + t('optional') + ')', `<input class="input" data-set="upi" value="${esc(st.upi)}" placeholder="name@okbank" autocapitalize="off">`, t('upiHint'))}`;
+    ${fld(t('upiId') + ' (' + t('optional') + ')', `<input class="input" data-set="upi" value="${esc(st.upi)}" placeholder="name@okbank" autocapitalize="off">`, t('upiHint'))}
+    ${sw('acceptCard', t('acceptCard'), t('acceptCardHint'))}
+    <div class="lbl" style="margin-top:6px;color:var(--ink)">${esc(t('bankDetails'))} (${esc(t('optional'))})</div>
+    <div class="grid2">${fld(t('bankAcName'), `<input class="input" data-set="bankAcName" value="${esc(st.bankAcName)}" autocomplete="off">`)}
+    ${fld(t('bankName'), `<input class="input" data-set="bankName" value="${esc(st.bankName)}" placeholder="State Bank of India">`)}
+    ${fld(t('bankAcNo'), `<input class="input" data-set="bankAcNo" data-kind="acno" inputmode="numeric" maxlength="20" value="${esc(st.bankAcNo)}" autocomplete="off">`)}
+    ${fld('IFSC', `<input class="input" data-set="bankIfsc" data-kind="ifsc" maxlength="11" value="${esc(st.bankIfsc)}" placeholder="SBIN0001234" autocapitalize="characters">`)}
+    ${fld(t('bankBranch'), `<input class="input" data-set="bankBranch" value="${esc(st.bankBranch)}">`)}</div>
+    ${sw('bankOnBill', t('bankOnBill'), t('bankOnBillHint'))}`;
 }
 function serviceFields() {
   return `<div class="set-body">${sw('services.dine', t('dineIn'))}${sw('services.take', t('takeaway'))}${sw('services.delivery', t('delivery'))}</div>`;
@@ -1955,6 +1986,8 @@ function bindSettings(root) {
     if (k === 'bool') v = el.checked;
     else if (k === 'bp') { v = Money.parse(el.value); if (isNaN(v) || v < 0 || v > 5000) { toast(t('badPercent')); el.value = Money.bp(getPath(el.dataset.set)); return; } }
     else if (k === 'money') { v = Money.parse(el.value); if (isNaN(v) || v < 0) { toast(t('needPrice')); return; } }
+    else if (k === 'acno') { v = el.value.replace(/[\s-]/g, ''); el.value = v; if (v && !/^\d{9,18}$/.test(v)) toast(t('acnoCheck')); }
+    else if (k === 'ifsc') { v = el.value.trim().toUpperCase(); el.value = v; if (v && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(v)) toast(t('ifscCheck')); }
     else if (k === 'upper') { v = el.value.trim().toUpperCase(); el.value = v; if (v && !/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d]$/.test(v)) toast(t('gstinCheck')); }
     else v = el.value.trim();
     setPath(el.dataset.set, v); await saveSettings(); renderShell(document.body.dataset.route); toast(t('saved'));
@@ -2023,7 +2056,7 @@ ACT.testPrint = () => {
   const lines = S.items.slice(0, 3).map(i => ({ itemId: i.id, name_en: i.name_en, name_bn: i.name_bn, portion: 'full', price: i.price, qty: 1 }));
   if (!lines.length) lines.push({ name_en: 'Masala Chai', name_bn: 'মশলা চা', portion: 'full', price: 2000, qty: 2 });
   const c = calcBill({ lines, gstOn: !!st.gstin, gstBp: st.gstBp, inclusive: st.inclusive });
-  printBill(Object.assign({ code: 'TEST', at: now, label: 'Table T1', labelBn: 'টেবিল T1', type: 'dine', lines, kotNos: [1], snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer }, payments: [{ mode: 'cash', amount: c.total }], status: 'paid', inclusive: st.inclusive && !!st.gstin }, c));
+  printBill(Object.assign({ code: 'TEST', at: now, label: 'Table T1', labelBn: 'টেবিল T1', type: 'dine', lines, kotNos: [1], snap: { name: st.name, address: st.address, phone: st.phone, gstin: st.gstin, fssai: st.fssai, footer: st.footer, bank: bankSnap() }, payments: [{ mode: 'cash', amount: c.total }], status: 'paid', inclusive: st.inclusive && !!st.gstin }, c));
 };
 
 /* ---------- Setup (first run) ---------- */

@@ -1,6 +1,6 @@
 // sw.js
 // Offline cache for Chulha POS. Bump VERSION whenever you change any file.
-const VERSION = 'chulha-v1.0.1';
+const VERSION = 'chulha-v1.0.2';
 const FILES = [
   './', './index.html', './manifest.json', './apple-touch-icon.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/favicon-32.png',
